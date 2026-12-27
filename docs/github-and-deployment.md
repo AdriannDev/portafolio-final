@@ -4,7 +4,7 @@
 
 El proyecto se prepara en la rama `main`. Como la carpeta no tenía historial de Git, los commits iniciales representan una instantánea del desarrollo existente, su documentación y la automatización de comprobaciones. No reconstruyen fechas o etapas anteriores.
 
-Los commits utilizan la identidad del autor configurada en Git. No se añaden trailers de coautoría. El repositorio remoto y el despliegue se configuran cuando se elijan el nombre y el destino.
+Los commits utilizan la identidad del autor configurada en Git. No se añaden trailers de coautoría.
 
 ## Archivos incluidos y locales
 
@@ -52,16 +52,20 @@ El workflow tiene permiso de lectura de contenido, acciones fijadas por SHA y no
 
 La salida es `dist/`. Un alojamiento que compile desde Git necesita instalación de dependencias, comando `npm run build` y directorio de publicación `dist`. También puede subirse una compilación local completa. No se necesita un proceso Node.js en producción. Consulta la [guía de despliegue de Astro](https://docs.astro.build/en/guides/deploy/).
 
-Antes del primer despliegue:
+### Vercel
 
-- Definir `site` en `astro.config.mjs` con el dominio real para canonical y metadatos sociales absolutos.
-- Revisar el CV generado, las evidencias de los casos y los datos de contacto que se deseen publicar.
-- Revisar `public/og-image.png` y su generador: todavía conservan la marca original «Daily Post».
-- Configurar el alojamiento para servir los `index.html` de las rutas y `404.html` cuando corresponda.
-- Ejecutar `npm run validate`, probar `npm run preview` y revisar enlaces desde las rutas de detalles.
+El sitio se publica en <https://adrianndev.vercel.app> desde el proyecto `adrianndev` de Vercel, conectado a este repositorio:
+
+- Cada cambio en `main` genera una publicación de producción.
+- Cada rama o pull request genera una vista previa con su propia dirección.
+- Vercel detecta Astro: usa `npm run build` y publica `dist`, sin variables de entorno.
+
+`site` en `astro.config.mjs` contiene esa dirección y de ella salen la URL canónica y la imagen que se muestra al compartir el enlace. Si se añade un dominio propio, hay que actualizar ese valor.
+
+Antes de publicar un cambio, ejecuta `npm run validate`, prueba `npm run preview` y revisa los enlaces, el CV generado y los datos de contacto.
 
 ### Dominio raíz y subcarpetas
 
 La implementación actual usa enlaces y recursos desde `/`. Puede servirse desde la raíz de un dominio. Una URL de GitHub Pages del tipo `usuario.github.io/repositorio/` necesita adaptar todos esos destinos a una base común; configurar solo `base` en Astro no corrige los enlaces escritos desde la raíz.
 
-Subir el código a GitHub y publicar en GitHub Pages son pasos distintos. No se incluye un workflow de Pages ni se ha configurado un dominio de producción.
+Subir el código a GitHub y publicar en GitHub Pages son pasos distintos. No se incluye un workflow de Pages: la publicación la hace Vercel.
