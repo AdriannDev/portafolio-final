@@ -9,7 +9,8 @@ El objetivo es presentar el perfil y explicar el desarrollo de cada proyecto med
 | Astro estático | El contenido se prepara al compilar; la navegación no necesita una aplicación cliente completa |
 | TypeScript estricto | Contratos compartidos entre datos, tarjetas, casos y diagramas |
 | CSS y SVG | Bucles sencillos, estados y transiciones breves |
-| GSAP | Escenas con varios pasos, trazado de diagramas y despliegue de los proyectos |
+| GSAP | Escenas con varios pasos, trazado de diagramas y apertura de los proyectos |
+| PDFKit | Escribir el CV durante el build, con texto real y sin un navegador |
 | Datos separados | Actualizar el perfil o un proyecto sin duplicar la estructura visual |
 | Desarrollo como contenido | Mapas, responsabilidades y archivos; una sola imagen de producto en el hero |
 | Evidencias identificadas | Diferenciar trabajos reales, fases pendientes y ejemplos de arquitectura |
@@ -20,11 +21,11 @@ Las fichas no incluyen galerías de pantallas, etiquetas de evidencia disponible
 
 ## Sistema editorial
 
-Las variables de `src/styles/global.css` centralizan papel `#F4EEE1`, tinta `#211F1C`, coral `#C55C45` para dibujos y `#9C3D2A` para texto, tipografía, medidas y movimiento. Playfair Display se utiliza para títulos y Source Serif 4 para lectura. Las columnas se separan con filetes; solo las hojas de proyecto tienen borde y sombra.
+Las variables de `src/styles/global.css` centralizan papel `#F4EEE1`, tinta `#211F1C`, coral `#C55C45` para dibujos y `#9C3D2A` para texto, tipografía, medidas y movimiento. Playfair Display se utiliza para títulos y Source Serif 4 para lectura. Las columnas se separan con filetes; la portada, el contacto y las hojas de proyecto van en recuadros.
 
 La cabecera conserva fija la navegación mientras el título sale de pantalla. `--page-gutter` permite que su fondo coincida con el ancho del periódico. La altura de las anclas se ajusta a la navegación visible. El punto y coma de la marca tiene separación y escala propias en cabecera y pie.
 
-Las hojas de proyecto comparten estructura y enlaces en inicio y listado. «Más detalles» lleva a la ficha completa; la franja del pliegue abre el resumen visual sin salir de la página.
+Las hojas de proyecto comparten estructura y enlaces en inicio y listado. «Más detalles» abre un modal con los diagramas sin salir de la página, y desde él se llega a la ficha completa.
 
 ## Movimiento
 
@@ -36,8 +37,7 @@ Las hojas de proyecto comparten estructura y enlaces en inicio y listado. «Más
 | Java | Trazado inicial de 1,6 segundos y vapor de 3 segundos |
 | Octocat sobre el CV | Mirada frente/laterales de 14 segundos y parpadeo de 7 segundos |
 | Cabecera | Letras que se imprimen una a una al cargar |
-| Retrato | Se mueven el fondo y los logotipos; la fotografía permanece fija |
-| Proyectos | La captura alterna con una segunda vista; la hoja se despliega en 1,25 segundos |
+| Proyectos | La captura alterna con una segunda vista; el modal se despliega en 0,85 segundos |
 | Proceso y arquitectura | Trazado de los dibujos y un punto que recorre cada conexión en su sentido real |
 | Astro, Next.js, NestJS y PostgreSQL | Una escena por tecnología que explica su papel |
 
@@ -61,7 +61,7 @@ Estas medidas forman parte de la implementación. No equivalen a una certificaci
 1. Ejecutar `npm ci` tras clonar o cambiar el lockfile, y `npm run dev` para trabajar.
 2. Editar datos, componentes o estilos en su ubicación compartida.
 3. Revisar la página afectada a 360, 768 y 1440 px; comprobar teclado, textos largos, anclas y estados pendientes.
-4. Para cambios de movimiento, comprobar pausa, movimiento reducido, clics repetidos en el pliegue y ausencia de JavaScript.
+4. Para cambios de movimiento, comprobar pausa, movimiento reducido, clics repetidos al abrir y cerrar el modal y ausencia de JavaScript.
 5. Ejecutar `npm run validate` y revisar la salida con `npm run preview`.
 6. Revisar `git diff --check`, actualizar documentación cuando cambie el comportamiento y crear un commit con alcance concreto.
 

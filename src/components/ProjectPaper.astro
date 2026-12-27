@@ -3,64 +3,29 @@ import { Image } from 'astro:assets';
 import type { Project } from '../data/portfolio';
 import { caseStudies } from '../data/project-details';
 import Action from './Action.astro';
+import Icon from './Icon.astro';
 import TechList from './TechList.astro';
-import ArchitectureMap from './project-details/ArchitectureMap.astro';
-import ProcessTimeline from './project-details/ProcessTimeline.astro';
+import ProjectDialog from './ProjectDialog.astro';
 interface Props { project: Project; heading?: 'h2' | 'h3'; }
 const { project, heading: Heading = 'h3' } = Astro.props;
-const SubHeading = Heading === 'h2' ? 'h3' : 'h4';
 const study = caseStudies.find(item => item.projectId === project.id && item.mode === 'reference');
-const own = study?.modules.filter(module => module.kind === 'custom') ?? [];
-const platform = study?.modules.filter(module => module.kind === 'platform') ?? [];
-const pages = [
-  { id: 'proceso', label: 'Proceso' },
-  { id: 'arquitectura', label: 'Arquitectura' },
-  { id: 'componentes', label: 'Componentes' },
-];
+const dialogId = `detalle-${project.id}`;
 ---
-<article class="paper" data-paper aria-labelledby={`${project.id}-title`}>
-  <div class="paper__front">
-    <div class="paper__photo" data-scene="photo" style={`view-transition-name: foto-${project.id}`}>
-      {project.image && <Image src={project.image.src} alt={project.image.alt} widths={[480, 800, 1200]} sizes="(max-width: 860px) 92vw, 640px" loading="lazy" format="webp" />}
-      {project.imageAfter && <Image class:list={['paper__photo-after', project.imageAfter.width / project.imageAfter.height > 16 / 9 && 'paper__photo-after--whole']} src={project.imageAfter} alt="" widths={[480, 800, 1200]} sizes="(max-width: 860px) 92vw, 640px" loading="lazy" format="webp" />}
-    </div>
-    <div class="paper__story">
-      <Heading class="paper__title" id={`${project.id}-title`}>{project.title}</Heading>
-      <p class="paper__kind">{project.category}</p>
-      <p class="paper__summary">{project.summary}</p>
-      <TechList items={project.technologies} label="Tecnologías del proyecto" />
-      <div class="paper__actions">
-        <Action href={project.siteUrl ?? project.demoUrl} label={project.siteUrl ? 'Visitar página' : 'Ver demo'} variant="solid" icon="arrow" />
-        {project.detailsUrl && <a class="action action--text" href={project.detailsUrl} aria-label={`Más detalles de ${project.title}`}>Más detalles</a>}
-      </div>
+<article class="paper" aria-labelledby={`${project.id}-title`}>
+  <div class="paper__photo" data-scene="photo" style={`view-transition-name: foto-${project.id}`}>
+    {project.image && <Image src={project.image.src} alt={project.image.alt} widths={[480, 800, 1200]} sizes="(max-width: 860px) 92vw, 640px" loading="lazy" format="webp" />}
+    {project.imageAfter && <Image class:list={['paper__photo-after', project.imageAfter.width / project.imageAfter.height > 16 / 9 && 'paper__photo-after--whole']} src={project.imageAfter} alt="" widths={[480, 800, 1200]} sizes="(max-width: 860px) 92vw, 640px" loading="lazy" format="webp" />}
+  </div>
+  <div class="paper__story">
+    <Heading class="paper__title" id={`${project.id}-title`}>{project.title}</Heading>
+    <p class="paper__kind">{project.category}</p>
+    <p class="paper__summary">{project.summary}</p>
+    <TechList items={project.technologies} label="Tecnologías del proyecto" />
+    <div class="paper__actions">
+      <Action href={project.siteUrl ?? project.demoUrl} label={project.siteUrl ? 'Visitar página' : 'Ver demo'} variant="solid" icon="arrow" />
+      {project.detailsUrl && <a class="action action--outline paper__open" href={project.detailsUrl} data-dialog={study && dialogId} aria-label={`Más detalles de ${project.title}`}>Más detalles <Icon name="expand" size={16} /></a>}
     </div>
   </div>
-  {study && <details class="paper__fold" data-fold>
-    <summary class="paper__crease"><span class="paper__crease-label"><span data-when-closed>Desplegar el periódico</span><span data-when-open>Plegar el periódico</span></span><span class="paper__crease-hint">Proceso, arquitectura y componentes</span>
-      <svg class="paper__corner" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false"><path class="paper__corner-under" d="M56 0v56H0Z" /><path class="paper__corner-leaf" d="M56 0 0 56C4 40 6 26 4 10 22 9 40 6 56 0Z" /></svg>
-    </summary>
-    <div class="paper__reveal" data-reveal>
-      <div class="paper__sheet" data-sheet>
-        <div class="paper__tabs" data-tabs aria-label={`Páginas de ${project.title}`} hidden>
-          {pages.map(page => <button type="button" id={`${project.id}-tab-${page.id}`} data-tab={`${project.id}-${page.id}`}>{page.label}</button>)}
-        </div>
-        <div class="paper__pages">
-          <section class="paper__page" id={`${project.id}-proceso`} data-page aria-label="Proceso">
-            <ProcessTimeline stages={study.process} />
-          </section>
-          <section class="paper__page" id={`${project.id}-arquitectura`} data-page aria-label="Arquitectura">
-            <ArchitectureMap architecture={study.architecture} id={`paper-${project.id}`} />
-          </section>
-          <section class="paper__page" id={`${project.id}-componentes`} data-page aria-label="Componentes">
-            <div class="component-index">
-              <div><SubHeading class="component-index__title">Lo que desarrollé</SubHeading><ul>{own.map(module => <li><strong>{module.name}</strong><p>{module.responsibility}</p><TechList items={module.technologies} label={`Tecnologías de ${module.name}`} size={16} /></li>)}</ul></div>
-              {!!platform.length && <div><SubHeading class="component-index__title">Base tecnológica</SubHeading><ul>{platform.map(module => <li><strong>{module.name}</strong><p>{module.responsibility}</p><TechList items={module.technologies} label={`Tecnologías de ${module.name}`} size={16} /></li>)}</ul></div>}
-            </div>
-          </section>
-        </div>
-        {project.detailsUrl && <p class="paper__more"><a href={project.detailsUrl}>Leer la ficha completa de {project.title}</a></p>}
-        <div class="paper__shade" data-shade aria-hidden="true"></div>
-      </div>
-    </div>
-  </details>}
+  <svg class="paper__corner" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false"><path class="paper__corner-under" d="M56 0v56H0Z" /><path class="paper__corner-leaf" d="M56 0 0 56C4 40 6 26 4 10 22 9 40 6 56 0Z" /></svg>
 </article>
+{study && <ProjectDialog id={dialogId} project={project} study={study} />}

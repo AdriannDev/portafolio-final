@@ -47,6 +47,11 @@ export const techIcons: Record<string, TechIcon> = {
   POO: line('m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12v9M12 12 4 7.5'),
   SEO: line('M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.5 15.5 21 21'),
   'Generación estática': line('M5 3h10l4 4v14H5V3Zm10 0v4h4M8.5 12h7M8.5 16h7'),
+  'Renderizado en servidor': line('M4 4h16v6H4V4Zm0 10h16v6H4v-6ZM8 7h.01M8 17h.01M12 7h5M12 17h5'),
+  'Cliente-servidor': line('M3 5h8v7H3V5Zm2 10h4M7 12v3M15 8h6v12h-6V8Zm2.5 3h1M17.5 14h1M11 8.500h4'),
+  'Por capas': line('m12 3 9 4.5-9 4.5-9-4.500L12 3ZM3 12l9 4.5 9-4.500M3 16.5 12 21l9-4.5'),
+  Modular: line('M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z'),
+  MVC: line('M9 3h6v5H9V3ZM3 16h6v5H3v-5Zm12 0h6v5h-6v-5ZM10 8l-4 8M14 8l4 8M9 18.500h6'),
   'Plugins y hooks': line('M9 3v5m6-5v5M6 8h12v4a6 6 0 0 1-12 0V8Zm6 10v3'),
 };
 

@@ -15,7 +15,7 @@ const items: { label: string; detail: string; href?: string; icon: IconName }[] 
   <div class="contact-panel__links">
     {items.map(item => item.href ? (
       <a class="contact-row" href={item.href} target={item.icon !== 'mail' ? '_blank' : undefined} rel={item.icon !== 'mail' ? 'noopener noreferrer' : undefined}>
-        <span class="social-icon"><Icon name={item.icon} size={22} /></span><span><span class="contact-row__name">{item.label}</span><small>{item.detail}</small></span><Icon name="arrow" size={13} />
+        <span class="social-icon"><Icon name={item.icon} size={22} /></span><span><span class="contact-row__name">{item.label.split('@').map((part, index) => <>{index > 0 && <><wbr />@</>}{part}</>)}</span><small>{item.detail}</small></span><Icon name="arrow" size={13} />
         {item.icon !== 'mail' && <span class="sr-only">Abre en una pestaña nueva</span>}
       </a>
     ) : (

@@ -2,7 +2,7 @@
 
 ## Generación y ejecución
 
-Astro compila las páginas a HTML, CSS, JavaScript e imágenes optimizadas. `astro.config.mjs` define `output: 'static'` y rutas con barra final. No hay API, autenticación, CMS, base de datos ni llamadas a los proyectos externos para generar la página.
+Astro compila las páginas a HTML, CSS, JavaScript e imágenes optimizadas. `astro.config.mjs` define `output: 'static'` y rutas con barra final. El CV es un archivo más del build. No hay API, autenticación, CMS, base de datos ni llamadas a los proyectos externos para generar la página.
 
 ```mermaid
 flowchart LR
@@ -24,7 +24,9 @@ Las tecnologías PHP, WooCommerce, PostgreSQL o Redis que aparecen en las fichas
 | `src/layouts/Newspaper.astro` | HTML en español, estilos globales, fuentes locales, metadatos y script compartido |
 | `src/pages/index.astro` | Componer presentación, proyectos, experiencia, formación, herramientas y contacto |
 | `src/components/SiteHeader.astro` y `SiteFooter.astro` | Marca, navegación, regreso y control de movimiento |
-| `src/components/ProjectPaper.astro` | Hoja de proyecto compartida por portada y listado; al desplegarse muestra proceso, arquitectura y componentes |
+| `src/components/ProjectPaper.astro` | Hoja de proyecto compartida por portada y listado; «Más detalles» abre su modal |
+| `src/components/ProjectDialog.astro` | Modal con proceso, arquitectura, implementación y componentes en diagramas |
+| `src/lib/resume.ts` y `src/pages/cv-adrian-marchan.pdf.ts` | CV en PDF, generado en cada build con los datos de `portfolio.ts` |
 | `src/components/TechPanorama.astro`, `Parade.astro` y `AstroShip.astro` | Escenas animadas de las tecnologías |
 | `src/components/TechIcon.astro` y `src/data/tech-icons.ts` | Icono de cada tecnología, insertado como SVG durante el build |
 | `src/components/Action.astro` | Enlaces disponibles, protección de enlaces externos y estados pendientes |
@@ -49,8 +51,8 @@ Las tecnologías PHP, WooCommerce, PostgreSQL o Redis que aparecen en las fichas
 `ProjectDetails.astro` compone la portada y estos bloques:
 
 1. `ProcessTimeline`: definición, diseño, construcción e integración con una descripción breve y piezas del desarrollo.
-2. `ArchitectureMap`: conexiones reales y responsabilidad de los componentes, sin pie de auditoría ni texto emergente.
-3. `ImplementationModules`: desarrollo propio frente a base tecnológica, archivos y dependencias.
+2. `ArchitectureMap` con `codeMap`: las carpetas del código y lo que cada una aporta a otra. Los ejemplos, sin `codeMap`, muestran aquí el flujo de ejecución.
+3. Implementación: el flujo de ejecución (`architecture`), el árbol de piezas (`ComponentTree`) e `ImplementationModules` con desarrollo propio frente a base tecnológica, archivos y dependencias.
 4. Decisiones técnicas opcionales: necesidad, elección y efecto.
 
 `ProjectVisual.astro` presenta únicamente el visual del hero. No hay galerías adicionales. Los mapas mantienen un nombre accesible con `aria-label` y una descripción de sus nodos y conexiones con `aria-describedby` y `<desc>`; no utilizan `<title>` de SVG para evitar el tooltip nativo.
@@ -73,10 +75,11 @@ La leyenda distingue `custom` (desarrollo propio), `platform` (base tecnológica
 `src/scripts/motion.ts` contiene las animaciones con GSAP y solo lee el estado que gestiona `portfolio.ts`:
 
 - **Escenas:** cada elemento con `data-scene` tiene una línea de tiempo que se crea al entrar en pantalla y se pausa al salir. Los dibujos de proceso y arquitectura se completan antes de pausarse.
-- **Hoja plegada:** anima un `<details>` alrededor de su pliegue. La altura visible sigue la proyección de la hoja.
+- **Modal de proyecto:** el enlace «Más detalles» abre un `<dialog>` nativo que se despliega como una hoja. Se cierra con Escape, con el botón o fuera de la hoja, y devuelve el foco al enlace.
+- **Mapa de carpetas:** al señalar una carpeta se atenúan las conexiones ajenas.
 - **Páginas interiores:** convierte los apartados en pestañas accesibles con teclado.
 
-Sin JavaScript, el contenido, enlaces e ilustraciones permanecen disponibles: `<details>` se abre de forma nativa y los tres apartados se leen seguidos. La cabecera queda en el flujo y las ilustraciones estáticas.
+Sin JavaScript, el contenido, enlaces e ilustraciones permanecen disponibles: «Más detalles» lleva a la ficha, que contiene los mismos diagramas. La cabecera queda en el flujo y las ilustraciones estáticas.
 
 ## Imágenes, fuentes y metadatos
 

@@ -19,6 +19,7 @@
 .case-section { padding: 50px 0; border-bottom: 1px solid var(--ink); }
 .case-section__heading { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px var(--gap); align-items: end; margin-bottom: 34px; }
 .case-section__heading p { color: var(--muted); font-size: 16.5px; }
+.case-diagram { margin-bottom: 52px; }
 .modules + .modules { margin-top: 46px; }
 .modules__title { font-family: var(--display); font-size: 29px; letter-spacing: -.02em; margin-bottom: 12px; }
 .module { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 10px calc(var(--gap) * 1.4); padding: 20px 0; border-top: 1px solid var(--hairline); }

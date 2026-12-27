@@ -20,6 +20,8 @@ export interface Architecture {
   edges: ArchitectureEdge[];
   groups?: ArchitectureGroup[];
 }
+export type ComponentShape = 'page' | 'layout' | 'header' | 'footer' | 'button' | 'table' | 'card' | 'grid' | 'photo' | 'carousel' | 'form' | 'server' | 'search' | 'cart' | 'pin' | 'qr' | 'key' | 'data';
+export interface ComponentNode { name: string; file: string; shape: ComponentShape; children?: ComponentNode[]; }
 export interface ProcessStage {
   title: string;
   caption: string;
@@ -55,7 +57,12 @@ export interface ProjectCaseStudy {
   repositoryUrl?: string;
   documentationUrl?: string;
   process: ProcessStage[];
+  /** What happens at runtime, from the content to the visitor. */
   architecture: Architecture;
+  /** Folders of the source code. An arrow goes from the folder that provides to the one that uses it. */
+  codeMap?: Architecture;
+  /** How the pieces nest inside one representative screen. */
+  componentTree?: { caption: string; root: ComponentNode };
   modules: ImplementationModule[];
   decisions: ProjectDecision[];
 }

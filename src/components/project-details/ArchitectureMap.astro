@@ -5,12 +5,14 @@ import type { Architecture, ArchitectureNode, NodeKind } from '../../types/proje
 interface Props {
   architecture: Architecture;
   id: string;
+  /** Draws the nodes as folders and lets the pointer single out their connections. */
+  folders?: boolean;
 }
 
-const { architecture, id } = Astro.props;
+const { architecture, id, folders = false } = Astro.props;
 const safeId = id.replace(/[^a-zA-Z0-9_-]/g, '-');
 const kinds: { kind: NodeKind; label: string }[] = [
-  { kind: 'custom', label: 'Desarrollo propio' },
+  { kind: 'custom', label: folders ? 'Código propio' : 'Desarrollo propio' },
   { kind: 'platform', label: 'Plataforma' },
   { kind: 'external', label: 'Cliente / servicio externo' },
 ];
@@ -43,9 +45,12 @@ function nodeCopy(node: ArchitectureNode, width: number, mobile: boolean) {
 function makeView(mobile: boolean) {
   const width = mobile ? 248 : 236;
   const copies = architecture.nodes.map((node) => nodeCopy(node, width, mobile));
-  const height = Math.max(140, ...copies.map((copy) => copy.height));
-  const rowGap = mobile ? 92 : 112;
+  const height = Math.max(folders ? 104 : 120, ...copies.map((copy) => copy.height));
+  const rowGap = folders ? 66 : mobile ? 92 : 96;
   const columnGap = 112;
+  // Room above the first row for its group heading, or for the folder tab.
+  const firstNode = architecture.nodes.filter((node) => mobile ? node === architecture.nodes[0] : node.row === 0);
+  const top = firstNode.some((node) => node.group) ? 52 : 18;
   const nodeIndex = new Map(architecture.nodes.map((node, index) => [node.id, index]));
   const mobileGapItems: { edgeIndex: number; height: number; adjacent: boolean }[][] = architecture.nodes.slice(1).map(() => []);
   const longConnections = architecture.edges.flatMap((edge, edgeIndex) => {
@@ -66,7 +71,7 @@ function makeView(mobile: boolean) {
   const positions = architecture.nodes.map((node, index) => ({
     ...node,
     x: mobile ? 36 : 48 + node.column * (width + columnGap),
-    y: mobile ? 72 + index * height + mobileGapHeights.slice(0, index).reduce((sum, gap) => sum + gap, 0) : 72 + node.row * (height + rowGap),
+    y: mobile ? top + index * height + mobileGapHeights.slice(0, index).reduce((sum, gap) => sum + gap, 0) : top + node.row * (height + rowGap),
     width,
     height,
     copy: copies[index],
@@ -212,15 +217,16 @@ function makeView(mobile: boolean) {
     ...positions.map((node) => node.x + width + 48),
     ...edges.map((edge) => edge.labelX + (edge.anchor === 'middle' ? edge.labelWidth / 2 : edge.labelWidth) + 16),
   );
-  const viewHeight = Math.max(200, ...positions.map((node) => node.y + height + 36));
+  const viewHeight = Math.max(200, ...positions.map((node) => node.y + height + 24));
   return { name: mobile ? 'mobile' : 'desktop', positions, edges, groups, width: viewWidth, height: viewHeight };
 }
 
 const views = [makeView(false), makeView(true)];
+const shownKinds = kinds.filter(({ kind }) => architecture.nodes.some((node) => node.kind === kind));
 const description = `${architecture.nodes.map((node) => `${node.label}: ${node.role}. ${node.technology}.`).join(' ')} Conexiones: ${architecture.edges.map((edge) => `${architecture.nodes.find((node) => node.id === edge.from)?.label ?? edge.from} ${edge.bidirectional ? 'hacia y desde' : 'hacia'} ${architecture.nodes.find((node) => node.id === edge.to)?.label ?? edge.to}: ${edge.label}`).join('; ')}.`;
 ---
 
-<div class="architecture-map" data-scene="map">
+<div class:list={['architecture-map', folders && 'architecture-map--folders']} data-scene="map" data-focus-map={folders || undefined}>
   {views.map((view) => {
     const svgId = `${safeId}-${view.name}`;
     return (
@@ -248,7 +254,7 @@ const description = `${architecture.nodes.map((node) => `${node.label}: ${node.r
           </g>
         ))}
         {view.edges.map((edge) => (
-          <g class="architecture-map__edge">
+          <g class="architecture-map__edge" data-from={edge.from} data-to={edge.to}>
             <path data-edge data-two-way={edge.bidirectional || undefined} d={edge.path} marker-end={`url(#${svgId}-arrow)`} marker-start={edge.bidirectional ? `url(#${svgId}-arrow)` : undefined} />
             <rect x={edge.anchor === 'middle' ? edge.labelX - edge.labelWidth / 2 : edge.labelX - 6} y={edge.labelY - edge.labelHeight / 2} width={edge.labelWidth} height={edge.labelHeight} />
             <text x={edge.labelX} y={edge.labelY - (edge.copy.length - 1) * 7.5 + 4} text-anchor={edge.anchor}>
@@ -265,7 +271,8 @@ const description = `${architecture.nodes.map((node) => `${node.label}: ${node.r
           </g>
         ))}
         {view.positions.map((node) => (
-          <g class={`architecture-map__node architecture-map__node--${node.kind}`} transform={`translate(${node.x} ${node.y})`}>
+          <g class={`architecture-map__node architecture-map__node--${node.kind}`} data-node={node.id} transform={`translate(${node.x} ${node.y})`}>
+            {folders && node.kind === 'custom' && node.label.includes('/') && <path class="architecture-map__node-paper architecture-map__tab" d="M0 2V-9a2 2 0 0 1 2-2h58l9 11" />}
             <rect class="architecture-map__node-paper" width={node.width} height={node.height} rx="2" />
             {(() => { const icon = iconFor(node.technology); return icon && <svg x={node.width - 44} y="12" width="28" height="28" viewBox="0 0 24 24" fill={icon.line ? 'none' : icon.ink} stroke={icon.line ? icon.ink : 'none'} stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={icon.path} /></svg>; })()}
             <text class="architecture-map__node-title" x="18" y="28">
@@ -282,11 +289,11 @@ const description = `${architecture.nodes.map((node) => `${node.label}: ${node.r
       </svg>
     );
   })}
-  <ul class="architecture-map__legend" aria-label="Leyenda del mapa">
-    {kinds.filter(({ kind }) => architecture.nodes.some((node) => node.kind === kind)).map(({ kind, label }) => (
+  {shownKinds.length > 1 && <ul class="architecture-map__legend" aria-label="Leyenda del mapa">
+    {shownKinds.map(({ kind, label }) => (
       <li><span class={`architecture-map__swatch architecture-map__swatch--${kind}`} aria-hidden="true"></span>{label}</li>
     ))}
-  </ul>
+  </ul>}
 </div>
 
 <style>
@@ -303,6 +310,9 @@ const description = `${architecture.nodes.map((node) => `${node.label}: ${node.r
   .architecture-map__node--platform .architecture-map__node-paper { fill: var(--paper-deep, #ebe4d6); stroke-dasharray: 1 3; stroke-linecap: round; }
   .architecture-map__node--external .architecture-map__node-paper { stroke: var(--muted, #6c665e); stroke-dasharray: 6 4; }
   .architecture-map__node--custom .architecture-map__node-paper { fill: #fffaf0; stroke: var(--coral-ink); stroke-width: 2.25; }
+  .architecture-map__edge, .architecture-map__node { transition: opacity 220ms ease; }
+  .architecture-map--folders svg[data-focused] :is(.architecture-map__edge, .architecture-map__node):not([data-lit]) { opacity: .22; }
+  .architecture-map--folders svg[data-focused] .architecture-map__edge[data-lit] > path { stroke: var(--coral-ink); stroke-width: 2.4; }
   :global(.architecture-map__pulse) { fill: var(--coral); }
   .architecture-map__node-title { fill: var(--ink, #252320); font-size: 17px; font-weight: 650; }
   .architecture-map__node-role { fill: var(--muted, #6c665e); font-size: 14px; }

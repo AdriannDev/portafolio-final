@@ -1,24 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { PortfolioImage } from '../data/portfolio';
-import TechIcon from './TechIcon.astro';
 interface Props { image?: PortfolioImage; }
 const { image } = Astro.props;
-// Contour lines printed behind the portrait. Only this backdrop moves, never the photograph.
-const contours = Array.from({ length: 24 }, (_, index) => {
-  const y = index * 22 - 20;
-  const lift = 18 + (index % 3) * 5;
-  return `M-120 ${y}c60 ${-lift} 100 ${-lift} 160 0s100 ${lift} 160 0 100 ${-lift} 160 0 100 ${lift} 160 0 100 ${-lift} 160 0`;
-});
-const floating = ['Astro', 'Next.js', 'NestJS', 'PostgreSQL', 'TypeScript'];
 ---
-<figure class="portrait">
-  <div class="portrait__plate" data-scene="portrait">
-    <svg class="portrait__backdrop" viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
-      <g data-drift>{contours.map(path => <path d={path} />)}</g>
-    </svg>
-    <div class="portrait__marks" aria-hidden="true">{floating.map((name, index) => <span class={`portrait__mark portrait__mark--${index + 1}`} data-float><TechIcon name={name} size={34} /></span>)}</div>
-    {image && <Image class="portrait__photo" src={image.src} alt={image.alt} widths={[280, 480, 720]} sizes="(max-width: 700px) 80vw, 380px" loading="eager" fetchpriority="high" format="webp" />}
-  </div>
-  <figcaption>Adrian, desarrollador full stack en Lima.</figcaption>
-</figure>
+{image && <div class="portrait"><Image src={image.src} alt={image.alt} widths={[240, 400, 600]} sizes="(max-width: 600px) 200px, (max-width: 860px) 210px, 290px" loading="eager" fetchpriority="high" format="webp" /></div>}

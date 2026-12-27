@@ -2,10 +2,10 @@
 import displayFont from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2?url';
 import textFont from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-standard-normal.woff2?url';
 import '../styles/global.css';
-import { profile, publication } from '../data/portfolio';
+import { publication } from '../data/portfolio';
 interface Props { title?: string; description?: string; noIndex?: boolean; }
 const {
-  title = `${profile.name ?? publication.title} · Desarrollador full stack`,
+  title = `${publication.title} · Desarrollador full stack`,
   description = 'Portafolio de Adrian, desarrollador full stack en Lima, Perú. Astro, Next.js, NestJS, PostgreSQL, arquitectura, modelado de datos y APIs.',
   noIndex = false,
 } = Astro.props;

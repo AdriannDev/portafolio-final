@@ -12,9 +12,9 @@ Edita `src/data/portfolio.ts`. Los datos personales son contenido público inclu
 | `experience` y `education` | Lista de puestos, del más reciente al más antiguo, y formación |
 | `toolGroups` y `softSkills` | Tecnologías y habilidades |
 
-Si `profile.name` no está definido, se usa la marca editorial en los metadatos. La fecha de `publication` es un dato editorial, no se actualiza con el reloj del visitante. El icono de cada herramienta se busca por su nombre en `src/data/tech-icons.ts`; sin icono se muestra solo el texto. Añade únicamente herramientas y experiencia que correspondan al perfil.
+`profile.fullName` solo se imprime en el CV. La fecha de `publication` es un dato editorial, no se actualiza con el reloj del visitante. El icono de cada herramienta se busca por su nombre en `src/data/tech-icons.ts`; sin icono se muestra solo el texto. Añade únicamente herramientas y experiencia que correspondan al perfil.
 
-Para activar el CV, coloca el PDF en `public/` y establece `profile.cvUrl`, por ejemplo `/cv-adrian.pdf`. Los dos accesos lo utilizarán; mientras falte, muestran «CV pendiente». El botón «Escríbeme» utiliza `whatsappUrl`. Usa direcciones HTTPS completas para redes y WhatsApp.
+El CV se genera solo: cada build lo escribe con `profile`, `experience`, `publishedProjects`, `education`, `toolGroups` y `softSkills`. Sigue el formato Harvard, de una columna, sin foto ni iconos, para que lo lean personas y sistemas de selección (ATS). Al añadir un puesto a `experience` aparece en la página y en el CV. En `highlights` de cada proyecto, empieza cada línea con la acción realizada. El botón «Escríbeme» utiliza `whatsappUrl`. Usa direcciones HTTPS completas para redes y WhatsApp.
 
 ## Retrato y capturas
 
@@ -55,7 +55,7 @@ Añade un elemento tipado como `Project` a `projects`:
 - En tarjetas `freelance`, `siteUrl` habilita «Visitar página»; en tarjetas `personal`, `demoUrl` habilita «Ver demo».
 - `detailsUrl` habilita «Más detalles» y debe apuntar a una ficha generada.
 - `imageAfter` es opcional: una segunda captura decorativa con la que alterna la portada.
-- El apartado desplegable aparece cuando existe una ficha real con el mismo identificador.
+- El modal aparece cuando existe una ficha real con el mismo identificador; si no, «Más detalles» abre `detailsUrl`.
 - No asignes `#` o URLs ficticias a acciones pendientes.
 
 El listado incluye elementos con al menos uno de esos destinos. Si cambia el número de proyectos o el inventario de rutas, actualiza las expectativas explícitas de `scripts/verify-details.mjs`.
@@ -68,7 +68,7 @@ Utiliza `ProjectCaseStudy` de `src/types/project-details.ts`. Para un nuevo caso
 2. Usa `mode: 'reference'` para trabajo real. Reserva `'example'` para contenido ilustrativo.
 3. Completa título, objetivo, rol, alcance y tecnologías. `notice` se muestra solo en los ejemplos ilustrativos.
 4. Prepara las cuatro fases de `process`. Usa `verified`, `pending` o `example` según lo documentado; `artifact` admite piezas breves del desarrollo. `evidence` es una anotación interna y no aparece en la página.
-5. Describe `architecture`, `modules` y, cuando aporten información, `decisions`.
+5. Describe `architecture` (qué ocurre al usar el sitio), `codeMap` (carpetas del código), `componentTree` (piezas de una pantalla), `modules` y, cuando aporten información, `decisions`.
 6. Añade la imagen de portada y destinos reales. Las acciones de página, demo, documentación y repositorio solo aparecen cuando su URL está definida.
 7. Compila y verifica la ruta, sus enlaces y el mapa en los tres anchos de referencia.
 
@@ -89,6 +89,8 @@ Mantén entre cuatro y ocho nodos principales. Cada nodo indica nombre, responsa
 Las conexiones usan IDs existentes: `{ from: 'servicio', to: 'repositorio', label: 'Consulta' }`. `bidirectional: true` representa intercambio en ambos sentidos. Los grupos se declaran como `{ id: 'servidor', label: 'Servidor de la API' }`.
 
 Separa generación del sitio y ejecución en producción. Incluye Redis, SMTP, proveedores o integraciones solo si están comprobados o identificados como ejemplo. Comprueba las etiquetas en la composición vertical móvil.
+
+En `codeMap`, cada nodo es una carpeta o archivo real y la flecha va de quien aporta a quien lo usa. Comprueba las conexiones en los `import` del proyecto y deja solo las principales, para que el mapa se lea de un vistazo.
 
 ## Módulos y decisiones
 

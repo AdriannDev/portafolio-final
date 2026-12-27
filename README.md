@@ -2,17 +2,17 @@
 
 Portafolio personal de desarrollo full stack. Un espacio para presentar mi perfil, experiencia y proyectos, y explicar las decisiones y el trabajo técnico que hay detrás de cada solución.
 
-El diseño es un periódico ordenado: papel marfil, tipografía editorial, columnas separadas por filetes, acentos coral e ilustraciones que se mueven. Cada proyecto se despliega como una hoja doblada. La marca **Adrian Dev;** conecta esa identidad con el desarrollo de software.
+El diseño es un periódico ordenado: papel marfil, tipografía editorial, columnas separadas por filetes, acentos coral e ilustraciones que se mueven. Cada proyecto se abre en un modal que se despliega como una hoja. La marca **Adrian Dev;** conecta esa identidad con el desarrollo de software.
 
 El portafolio está construido con **Astro, TypeScript y CSS**, contenido tipado, imágenes optimizadas y animaciones SVG con **GSAP**. Se genera como un sitio estático, con JavaScript para mejorar la navegación y controlar el movimiento.
 
 ## Contenido del portafolio
 
 - **Presentación:** perfil profesional, retrato y ubicación.
-- **Proyectos:** una selección de trabajos que se despliegan para mostrar su proceso, arquitectura y componentes, y una página independiente para explorar los proyectos disponibles.
+- **Proyectos:** una selección de trabajos con un modal que muestra en diagramas su proceso, arquitectura, implementación y componentes, y una página independiente para explorar los proyectos disponibles.
 - **Experiencia y formación:** desarrollo independiente y estudios de Ingeniería de Software en la Universidad Tecnológica del Perú.
 - **Herramientas y habilidades:** tecnologías con su icono, agrupadas de la interfaz a la entrega, y habilidades interpersonales.
-- **Contacto:** correo, WhatsApp, LinkedIn, GitHub, X y acceso al CV cuando esté disponible.
+- **Contacto:** correo, WhatsApp, LinkedIn, GitHub, X y descarga del CV, un PDF en formato Harvard que se genera en cada build con los datos del sitio.
 - **Detalles técnicos:** proceso de desarrollo, arquitectura y conexiones, módulos implementados y decisiones técnicas.
 
 Las fichas se centran en **cómo se desarrolló cada proyecto**. Incluyen una imagen de portada y el enlace al sitio publicado para explorar el resultado completo.
@@ -32,7 +32,7 @@ En cada ficha se diferencia el desarrollo propio de las funciones aportadas por 
 1. **Definición visual.** Se partió de mockups con estructura de periódico, manteniendo su composición, jerarquía y orden de lectura.
 2. **Sistema editorial.** Se definieron colores, fuentes locales, espaciado, profundidad y componentes reutilizables, con adaptación a móvil, tablet y escritorio.
 3. **Contenido y componentes.** El perfil, las tarjetas y los casos técnicos se separaron de la presentación mediante datos e interfaces TypeScript. Inicio y listado comparten las mismas tarjetas.
-4. **Interacción y animación.** Se implementaron ilustraciones SVG con CSS y GSAP: personajes, símbolo giratorio, Octocat, escenas de Astro, Next.js, NestJS y PostgreSQL, diagramas con recorrido y la hoja que se despliega. Un control permite pausar el movimiento y se respeta la preferencia de movimiento reducido.
+4. **Interacción y animación.** Se implementaron ilustraciones SVG con CSS y GSAP: personajes, símbolo giratorio, Octocat, escenas de Astro, Next.js, NestJS y PostgreSQL, diagramas con recorrido y el modal que se despliega. Un control permite pausar el movimiento y se respeta la preferencia de movimiento reducido.
 5. **Documentación de proyectos.** Se prepararon cuatro variantes para sitios web, ecommerce, aplicaciones con backend y APIs. ANDEC, EVOX y Tenso presentan casos reales; las variantes de aplicación y API son ejemplos identificados para futuros trabajos.
 6. **Revisión.** Se comprobaron la presentación responsive, navegación por teclado, enlaces, estructura de las fichas y compilación de producción. GitHub Actions ejecuta las comprobaciones del proyecto.
 

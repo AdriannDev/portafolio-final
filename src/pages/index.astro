@@ -20,14 +20,19 @@ const skills = new Intl.ListFormat('es', { type: 'conjunction' }).format(softSki
   <SiteHeader home />
 
   <main id="contenido">
-    <section class="front" aria-labelledby="front-heading" data-nav-section="inicio">
-      <h1 class="front__headline" id="front-heading">{profile.role}</h1>
-      <div class="front__story">
-        <p class="front__lead">{profile.introduction}</p>
-        <p class="front__support">{profile.supportingText}</p>
-        <p class="front__place">{profile.location}</p>
-      </div>
-      <Portrait image={profile.portrait} />
+    <section class="hero" aria-labelledby="hero-heading" data-nav-section="inicio">
+      <article class="intro-panel">
+        <p class="intro-panel__byline">{profile.profession}</p>
+        <h1 class="sr-only" id="hero-heading">{profile.role}</h1>
+        <div class="intro-panel__content">
+          <div class="intro-copy">
+            <p class="intro-copy__lead">{profile.introduction}</p>
+            <p class="intro-copy__support">{profile.supportingText}</p>
+          </div>
+          <Portrait image={profile.portrait} />
+        </div>
+        <p class="intro-panel__place">{profile.location}</p>
+      </article>
       <ContactPanel />
     </section>
     <Parade />
@@ -57,10 +62,11 @@ const skills = new Intl.ListFormat('es', { type: 'conjunction' }).format(softSki
 
     <section class="tools" id="herramientas" aria-labelledby="tools-heading" data-nav-section>
       <div class="section-heading"><h2 id="tools-heading">Herramientas</h2><JavaMark /></div>
+      <h3 class="tools__main">Herramientas principales</h3>
       <TechPanorama />
       <dl class="tool-index">
         {toolGroups.map(group => <div><dt>{group.title}</dt><dd><TechList items={group.items} label={group.title} size={24} /></dd></div>)}
-        <div><dt>Forma de trabajo</dt><dd>{skills}.</dd></div>
+        <div><dt>Soft skills</dt><dd>{skills}.</dd></div>
       </dl>
     </section>
 

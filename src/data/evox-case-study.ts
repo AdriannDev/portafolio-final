@@ -76,6 +76,47 @@ export const evoxCaseStudy: ProjectCaseStudy = {
       { from: 'woocommerce', to: 'database', label: 'Leer · guardar', bidirectional: true },
     ],
   },
+  codeMap: {
+    title: 'Carpetas del código de EVOX',
+    nodes: [
+      { id: 'bricks', label: 'Bricks', role: 'Plantillas de la tienda', technology: 'Tema de WordPress', kind: 'platform', column: 0, row: 0 },
+      { id: 'product', label: 'includes/ producto', role: 'Ficha y datos dinámicos', technology: 'product-page.php · dynamic-tags.php', kind: 'custom', column: 1, row: 0 },
+      { id: 'look', label: 'shop-the-look/', role: 'Escenas con puntos', technology: 'evox-shop-the-look.php', kind: 'custom', column: 2, row: 0 },
+      { id: 'woo', label: 'WooCommerce', role: 'Productos, carrito y pedidos', technology: 'Plugin de WordPress', kind: 'platform', column: 0, row: 1 },
+      { id: 'cart', label: 'includes/ compra', role: 'Carrito y checkout', technology: 'mini-cart.php · cart-page.php · checkout.php', kind: 'custom', column: 1, row: 1 },
+      { id: 'delivery', label: 'includes/ entrega y pago', role: 'Tarifas UBIGEO y pago QR', technology: 'shipping-locator.php · payment-qr.php', kind: 'custom', column: 2, row: 1 },
+      { id: 'wordpress', label: 'WordPress', role: 'Usuarios y sesiones', technology: 'Base de la tienda', kind: 'platform', column: 0, row: 2 },
+      { id: 'account', label: 'includes/ cuenta', role: 'Acceso con código por correo', technology: 'account-auth.php', kind: 'custom', column: 1, row: 2 },
+      { id: 'form', label: 'templates/ y assets/', role: 'Formulario de acceso', technology: 'form-login.php · account-auth.js', kind: 'custom', column: 2, row: 2 },
+    ],
+    edges: [
+      { from: 'product', to: 'bricks', label: 'Datos dinámicos' },
+      { from: 'look', to: 'product', label: 'Escenas' },
+      { from: 'woo', to: 'bricks', label: 'Catálogo' },
+      { from: 'product', to: 'cart', label: 'Producto elegido' },
+      { from: 'cart', to: 'woo', label: 'Hooks · API', bidirectional: true },
+      { from: 'delivery', to: 'cart', label: 'Envío y pago' },
+      { from: 'wordpress', to: 'woo', label: 'Clientes' },
+      { from: 'account', to: 'wordpress', label: 'Usuario · sesión', bidirectional: true },
+      { from: 'form', to: 'account', label: 'Código · acceso', bidirectional: true },
+    ],
+  },
+  componentTree: {
+    caption: 'Las piezas propias, en el orden en que se compra.',
+    root: { name: 'Tienda EVOX', file: 'WooCommerce y Bricks', shape: 'page', children: [
+      { name: 'Producto', file: 'product-page.php', shape: 'card', children: [
+        { name: 'Shop the Look', file: 'evox-shop-the-look.php', shape: 'photo' },
+      ] },
+      { name: 'Carrito lateral', file: 'mini-cart.php', shape: 'cart' },
+      { name: 'Checkout', file: 'checkout.php', shape: 'form', children: [
+        { name: 'Entrega por UBIGEO', file: 'shipping-locator.php', shape: 'pin' },
+        { name: 'Pago con QR', file: 'payment-qr.php', shape: 'qr' },
+      ] },
+      { name: 'Cuenta', file: 'account-auth.php', shape: 'key', children: [
+        { name: 'Acceso', file: 'form-login.php', shape: 'form' },
+      ] },
+    ] },
+  },
   modules: evoxModules,
   decisions: [
     {

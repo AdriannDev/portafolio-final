@@ -12,6 +12,7 @@ import ProcessTimeline from './ProcessTimeline.astro';
 import ImplementationModules from './ImplementationModules.astro';
 import TemplateScene from './TemplateScene.astro';
 import ArchitectureMap from './ArchitectureMap.astro';
+import ComponentTree from './ComponentTree.astro';
 import ProjectVisual from './ProjectVisual.astro';
 import '../../styles/project-details.css';
 interface Props { study: ProjectCaseStudy; preview?: boolean; }
@@ -52,12 +53,14 @@ const sections = [
     <DetailSection id="proceso" title="Cómo lo desarrollé" caption="Del alcance a la integración: las etapas del desarrollo.">
       <ProcessTimeline stages={study.process} />
     </DetailSection>
-    <DetailSection id="arquitectura" title="Arquitectura y conexiones" caption="Qué conecta con qué, dónde se ejecuta y qué intercambia.">
+    <DetailSection id="arquitectura" title="Arquitectura y conexiones" caption={study.codeMap ? 'Cómo se conectan las carpetas del código y qué se aportan.' : 'Qué conecta con qué, dónde se ejecuta y qué intercambia.'}>
       <div id="arquitectura-visual">
-        <ArchitectureMap architecture={study.architecture} id={`architecture-${study.slug}`} />
+        <ArchitectureMap architecture={study.codeMap ?? study.architecture} id={`architecture-${study.slug}`} folders={!!study.codeMap} />
       </div>
     </DetailSection>
     <DetailSection id="implementacion" title="Implementación y componentes" caption="Las piezas del proyecto, su tecnología y cómo se integran.">
+      {study.codeMap && <div class="case-diagram"><h3 class="modules__title">Qué ocurre cuando alguien usa el sitio</h3><ArchitectureMap architecture={study.architecture} id={`runtime-${study.slug}`} /></div>}
+      {study.componentTree && <div class="case-diagram"><h3 class="modules__title">{study.componentTree.caption}</h3><ComponentTree tree={study.componentTree.root} /></div>}
       <ImplementationModules modules={study.modules} example={study.mode === 'example'} />
     </DetailSection>
     {!!study.decisions.length && <DetailSection id="decisiones" title="Decisiones técnicas" caption={study.mode === 'example' ? 'Criterios ilustrativos de organización del código.' : 'Las elecciones que dan forma a esta solución.'}>

@@ -23,6 +23,8 @@ export interface Project {
   date?: string;
   summary: string;
   technologies: string[];
+  /** What was done, starting with the action. Printed in the CV. */
+  highlights?: string[];
   image?: PortfolioImage;
   /** Second capture: the printed photo dissolves into it, as decoration. */
   imageAfter?: ImageMetadata;
@@ -47,8 +49,11 @@ export interface ExperienceEntry {
 
 // Replace the undefined values with your real information. No sample URL is live.
 export const profile: {
-  name?: string;
+  /** Full name, printed only in the CV. */
+  fullName: string;
   role: string;
+  /** Line above the front-page article. */
+  profession: string;
   location: string;
   introduction: string;
   supportingText: string;
@@ -60,19 +65,21 @@ export const profile: {
   cvUrl?: string;
   portrait?: PortfolioImage;
 } = {
-  name: undefined,
+  fullName: 'Adrian Rodrigo Marchan Collazos',
   role: 'Desarrollador full stack',
+  profession: 'Ingeniero de software',
   location: 'Lima, Perú',
   introduction:
-    'Construyo productos web completos: interfaces con Astro y Next.js, APIs con NestJS y bases de datos modeladas en PostgreSQL.',
+    'Desarrollador full stack con sólidas bases en Astro, Next.js, NestJS y TypeScript. Experiencia práctica construyendo APIs REST y modelando bases de datos en PostgreSQL.',
   supportingText:
-    'Trabajo cada capa del proyecto: la arquitectura, el modelado de datos y el diseño y consumo de APIs. Integro Claude Code y OpenAI Codex para acelerar el desarrollo, optimizar el testing y mantener un código limpio.',
+    'Trabajo cada capa del proyecto: la arquitectura, el modelado de datos y el diseño y consumo de APIs. Integro herramientas avanzadas de IA como Claude Code y OpenAI Codex en mi flujo de trabajo para acelerar el desarrollo, optimizar testing y garantizar código limpio y mantenible.',
   email: 'adrian.march23@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/adriansoftdev/',
   githubUrl: 'https://github.com/AdriannDev',
   xUrl: 'https://x.com/AdriDevSoft',
   whatsappUrl: 'https://wa.me/51937422519',
-  cvUrl: undefined,
+  // Generated from this file on every build: src/pages/cv-adrian-marchan.pdf.ts
+  cvUrl: '/cv-adrian-marchan.pdf',
   portrait: { src: profilePhoto, alt: 'Retrato del autor del portafolio' },
 };
 
@@ -97,6 +104,11 @@ export const projects: Project[] = [
     summary:
       'Web corporativa para una empresa de coberturas industriales. Presenta sus servicios, catálogo de productos y obras realizadas, con formulario de cotización y contacto por WhatsApp.',
     technologies: ['Astro', 'TypeScript', 'Tailwind CSS', 'MDX'],
+    highlights: [
+      'Diseñé y desarrollé la primera web del negocio, con servicios, catálogo de productos y obras realizadas.',
+      'Organicé el contenido en colecciones MDX con esquemas tipados, que generan cada página al compilar.',
+      'Programé el formulario de cotización con un endpoint propio en PHP que valida los datos y envía el correo.',
+    ],
     image: { src: andecPreview, alt: 'Portada de ANDEC Coberturas, con sus servicios de coberturas industriales' },
     imageAfter: andecQuote,
     siteUrl: 'https://andeccoberturas.com/',
@@ -111,6 +123,11 @@ export const projects: Project[] = [
     summary:
       'Ecommerce de mobiliario de oficina, sillas ergonómicas y equipos de proyección. Incluye catálogo por categorías, carrito y proceso de compra con funcionalidades personalizadas.',
     technologies: ['WordPress', 'WooCommerce', 'Bricks', 'PHP', 'JavaScript', 'CSS'],
+    highlights: [
+      'Rediseñé la tienda sobre WooCommerce para ordenar el catálogo y permitir la compra sin registro.',
+      'Programé un plugin propio en PHP: carrito lateral, entrega por UBIGEO, pago QR y acceso con código.',
+      'Creé Shop the Look, un plugin que enlaza puntos de una escena con los productos de la tienda.',
+    ],
     image: { src: evoxPreview, alt: 'Portada del ecommerce EVOX, especializado en mobiliario de oficina' },
     imageAfter: evoxProduct,
     siteUrl: 'https://evox.com.pe/',
@@ -125,6 +142,11 @@ export const projects: Project[] = [
     summary:
       'Sitio corporativo para una empresa de toldos, carpas y coberturas de lona a medida. Reúne sus servicios y proyectos realizados, con solicitudes de cotización y contacto directo.',
     technologies: ['Astro', 'TypeScript', 'Tailwind CSS', 'PHP'],
+    highlights: [
+      'Desarrollé la web de servicios y proyectos del negocio, con una estructura orientada al SEO.',
+      'Separé el contenido en Markdown tipado y centralicé metadatos y datos estructurados.',
+      'Programé un formulario de cotización en PHP con verificación Turnstile y envío por SMTP.',
+    ],
     image: { src: tensoPreview, alt: 'Portada de Tenso Lonas Perú con una cobertura instalada sobre un patio deportivo' },
     imageAfter: tensoGallery,
     siteUrl: 'https://tensolonasperu.com/',
@@ -151,7 +173,7 @@ export const experience: ExperienceEntry[] = [
     entries: [
       'Desarrollé webs corporativas a medida para un cliente del rubro industrial.',
       'Desarrollé un ecommerce para una tienda que vende mobiliario de oficina y proyección.',
-      'Desarrollo de proyectos personales centrados en la programación backend y frontend.',
+      'Desarrollo proyectos personales centrados en la programación backend y frontend.',
     ],
   },
 ];
@@ -176,10 +198,10 @@ export const toolGroups: ToolGroup[] = [
   { title: 'Interfaz', items: ['Astro', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS'] },
   { title: 'Servidor y APIs', items: ['NestJS', 'APIs REST', 'Java', 'Spring Boot', 'PHP'] },
   { title: 'Datos', items: ['PostgreSQL', 'SQL', 'Modelado de datos'] },
-  { title: 'Arquitectura', items: ['Generación estática', 'Consumo de APIs', 'Plugins y hooks', 'POO'] },
+  { title: 'Arquitecturas', items: ['Generación estática', 'Renderizado en servidor', 'Cliente-servidor', 'Por capas', 'Modular', 'MVC', 'Consumo de APIs', 'Plugins y hooks', 'POO'] },
   { title: 'Tiendas y contenido', items: ['WordPress', 'WooCommerce', 'SEO'] },
   { title: 'Inteligencia artificial', items: ['Claude Code', 'OpenAI Codex'] },
-  { title: 'Entrega', items: ['Git', 'GitHub Actions'] },
+  { title: 'CI/CD', items: ['Git', 'GitHub Actions'] },
 ];
 
 export const softSkills: string[] = [

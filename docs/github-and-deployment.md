@@ -55,7 +55,7 @@ La salida es `dist/`. Un alojamiento que compile desde Git necesita instalación
 Antes del primer despliegue:
 
 - Definir `site` en `astro.config.mjs` con el dominio real para canonical y metadatos sociales absolutos.
-- Revisar el CV pendiente, las evidencias de los casos y los datos de contacto que se deseen publicar.
+- Revisar el CV generado, las evidencias de los casos y los datos de contacto que se deseen publicar.
 - Revisar `public/og-image.png` y su generador: todavía conservan la marca original «Daily Post».
 - Configurar el alojamiento para servir los `index.html` de las rutas y `404.html` cuando corresponda.
 - Ejecutar `npm run validate`, probar `npm run preview` y revisar enlaces desde las rutas de detalles.

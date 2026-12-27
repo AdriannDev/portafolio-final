@@ -30,6 +30,8 @@ Las capturas de ANDEC Coberturas, EVOX y Tenso Lonas Perú documentan los proyec
 
 ## Dependencias
 
+[PDFKit](https://pdfkit.org) genera el CV durante el build bajo licencia MIT; no se incluye en el JavaScript del sitio.
+
 [GSAP](https://gsap.com) se distribuye en el JavaScript del sitio bajo su [licencia estándar sin costo](https://gsap.com/standard-license).
 
 Astro, TypeScript, Sharp y las demás dependencias conservan sus licencias en sus paquetes. `package-lock.json` registra las versiones resueltas. No se incluyen `node_modules/` ni fuentes privadas de los proyectos de clientes.

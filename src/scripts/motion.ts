@@ -17,14 +17,6 @@ const all = <T extends Element = SVGElement>(scope: Element, selector: string) =
 type Scene = (element: HTMLElement) => gsap.core.Timeline | undefined;
 
 const scenes: Record<string, Scene> = {
-  portrait(element) {
-    const timeline = gsap.timeline();
-    timeline.fromTo(all(element, '[data-drift]'), { x: -100 }, { x: 0, duration: 16, ease: 'sine.inOut', repeat: -1, yoyo: true }, 0);
-    all<HTMLElement>(element, '[data-float]').forEach((mark, index) => {
-      timeline.to(mark, { y: index % 2 ? 14 : -16, x: index % 3 ? -8 : 10, rotation: index % 2 ? -9 : 8, duration: 3.4 + index * 0.55, ease: 'sine.inOut', repeat: -1, yoyo: true }, 0);
-    });
-    return timeline;
-  },
   ship(element) {
     const lane = element.parentElement!;
     const timeline = gsap.timeline({ repeat: -1, repeatDelay: 5, delay: 1.5 });
@@ -101,6 +93,12 @@ const scenes: Record<string, Scene> = {
     });
     return timeline.addLabel('complete');
   },
+  tree(element) {
+    const timeline = gsap.timeline();
+    // The piece is assembled from the page inwards.
+    timeline.from(all(element, '[data-branch]'), { opacity: 0, x: -18, duration: 0.45, stagger: 0.07, ease: 'power3.out', clearProps: 'all' }, 0);
+    return timeline.addLabel('complete');
+  },
   map(element) {
     const map = all(element, ':scope > svg').find(svg => getComputedStyle(svg).display !== 'none');
     if (!map) return undefined;
@@ -160,45 +158,68 @@ new MutationObserver(() => {
   });
 }).observe(root, { attributes: true, attributeFilter: ['data-motion-state'] });
 
-/* The folded newspaper: the lower half turns down around the crease. */
-document.querySelectorAll<HTMLDetailsElement>('[data-fold]').forEach(fold => {
-  const summary = fold.querySelector('summary')!;
-  const reveal = fold.querySelector<HTMLElement>('[data-reveal]')!;
-  const sheet = fold.querySelector<HTMLElement>('[data-sheet]')!;
-  const shade = fold.querySelector<HTMLElement>('[data-shade]')!;
-  const DEPTH = 1800;
-  const pose = { angle: 90 };
-  let turn: gsap.core.Tween | undefined;
-  let opening = false;
+/* Project details: the link opens the dialog; without JavaScript it goes to the project page. */
+document.querySelectorAll<HTMLAnchorElement>('[data-dialog]').forEach(link => {
+  const dialog = document.getElementById(link.dataset.dialog!) as HTMLDialogElement;
+  const sheet = dialog.querySelector<HTMLElement>('[data-sheet]')!;
+  const shade = dialog.querySelector<HTMLElement>('[data-shade]')!;
+  let turn: gsap.core.Timeline | undefined;
+  link.setAttribute('aria-haspopup', 'dialog');
 
-  // The visible height is the projection of the turning half, so the page below moves with the paper.
-  const draw = () => {
-    const height = sheet.offsetHeight;
-    const radians = pose.angle * Math.PI / 180;
-    gsap.set(sheet, { rotationX: -pose.angle, transformOrigin: '50% 0%' });
-    gsap.set(shade, { opacity: 0.6 * Math.sin(radians) });
-    gsap.set(reveal, { height: height * Math.cos(radians) * DEPTH / (DEPTH + height * Math.sin(radians)) });
-  };
-  const settle = () => { gsap.set([reveal, sheet, shade], { clearProps: 'all' }); turn = undefined; };
-
-  summary.addEventListener('click', event => {
-    if (!running()) { turn?.kill(); fold.removeAttribute('data-folding'); settle(); return; }
-    event.preventDefault();
-    if (turn) opening = !opening;
-    else { opening = !fold.open; pose.angle = opening ? 90 : 0; }
+  // The sheet unfolds from its upper crease and folds back the same way.
+  function unfold() {
     turn?.kill();
-    fold.toggleAttribute('data-folding', !opening);
-    if (opening) fold.open = true;
-    gsap.set(reveal, { overflow: 'hidden', perspective: DEPTH, perspectiveOrigin: '50% 0%' });
-    draw();
-    turn = gsap.to(pose, {
-      angle: opening ? 0 : 90,
-      duration: opening ? 1.25 : 0.8,
-      ease: opening ? 'power2.out' : 'power2.inOut',
-      onUpdate: draw,
-      onComplete: () => { if (!opening) fold.open = false; fold.removeAttribute('data-folding'); settle(); },
-    });
+    gsap.set([sheet, shade], { clearProps: 'all' });
+    if (!running()) return;
+    turn = gsap.timeline()
+      .fromTo(sheet, { rotationX: -78, y: -30, transformPerspective: 1700, transformOrigin: '50% 0%' }, { rotationX: 0, y: 0, duration: 0.85, ease: 'power3.out', clearProps: 'all' }, 0)
+      .fromTo(shade, { opacity: 0.55 }, { opacity: 0, duration: 0.85, ease: 'power2.out', clearProps: 'all' }, 0);
+  }
+  function close() {
+    if (dialog.hasAttribute('data-closing')) return;
+    turn?.kill();
+    if (!running()) { dialog.close(); return; }
+    dialog.setAttribute('data-closing', '');
+    turn = gsap.timeline({ onComplete: () => dialog.close() })
+      .to(sheet, { rotationX: -70, y: -20, opacity: 0, transformPerspective: 1700, transformOrigin: '50% 0%', duration: 0.38, ease: 'power2.in' }, 0)
+      .to(shade, { opacity: 0.5, duration: 0.38, ease: 'power2.in' }, 0);
+  }
+
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    // The page keeps its width when its scrollbar goes away.
+    document.body.style.borderRight = `${innerWidth - root.clientWidth}px solid transparent`;
+    dialog.showModal();
+    dialog.querySelector('[data-pages]')!.scrollTop = 0;
+    unfold();
   });
+  dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
+  dialog.addEventListener('close', () => { turn?.kill(); dialog.removeAttribute('data-closing'); document.body.style.borderRight = ''; gsap.set([sheet, shade], { clearProps: 'all' }); });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog || (event.target as Element).closest('[data-close]')) close();
+  });
+});
+
+/* Folder maps: pointing at a folder leaves only its own connections in ink. */
+document.querySelectorAll<HTMLElement>('[data-focus-map]').forEach(map => {
+  const clear = () => map.querySelectorAll('[data-focused], [data-lit]').forEach(item => { item.removeAttribute('data-focused'); item.removeAttribute('data-lit'); });
+  map.addEventListener('pointerover', event => {
+    const node = (event.target as Element).closest<SVGGElement>('[data-node]');
+    clear();
+    if (!node) return;
+    const drawing = node.ownerSVGElement!;
+    const lit = new Set([node.dataset.node]);
+    drawing.querySelectorAll<SVGGElement>('[data-from]').forEach(edge => {
+      if (edge.dataset.from !== node.dataset.node && edge.dataset.to !== node.dataset.node) return;
+      edge.setAttribute('data-lit', '');
+      lit.add(edge.dataset.from).add(edge.dataset.to);
+    });
+    drawing.querySelectorAll<SVGGElement>('[data-node]').forEach(item => item.toggleAttribute('data-lit', lit.has(item.dataset.node)));
+    drawing.setAttribute('data-focused', '');
+  });
+  // A finger always leaves after the tap, so its selection stays until the next one.
+  map.addEventListener('pointerleave', event => { if (event.pointerType !== 'touch') clear(); });
 });
 
 /* Inside pages: tabs that slide like turning a page. Without JavaScript they are read in order. */
@@ -225,6 +246,7 @@ document.querySelectorAll<HTMLElement>('[data-tabs]').forEach(list => {
     gsap.set([stage, ...pages], { clearProps: 'all' });
     current = index;
     mark(index);
+    stage.scrollTop = 0;
     if (!running()) return;
     gsap.fromTo(stage, { height: before }, { height: stage.offsetHeight, duration: 0.5, ease: 'power3.inOut', clearProps: 'height' });
     gsap.fromTo(pages[index], { xPercent: 9 * direction, rotationY: -16 * direction, opacity: 0, transformPerspective: 1600, transformOrigin: direction > 0 ? '0% 50%' : '100% 50%' }, { xPercent: 0, rotationY: 0, opacity: 1, duration: 0.6, ease: 'power3.out', clearProps: 'all' });

@@ -21,7 +21,13 @@ for (const route of routes) {
   assert.equal((html.match(/<h1(?:\s|>)/gu) ?? []).length, 1, `${route}: one primary heading`);
   const ids = [...html.matchAll(/\sid="([^"]+)"/gu)].map(match => match[1]);
   assert.equal(new Set(ids).size, ids.length, `${route}: duplicate HTML/SVG IDs`);
-  assert(!/visual-viewer|data-expand-visual|data-visual-source|<dialog/iu.test(html), `${route}: no visual enlargement controls or modal`);
+  assert(!/visual-viewer|data-expand-visual|data-visual-source/iu.test(html), `${route}: no visual enlargement controls`);
+  const dialogs = [...html.matchAll(/<dialog\b[^>]*\sid="([^"]+)"/gu)].map(match => match[1]);
+  assert.equal(dialogs.length, route === '/' || route === '/proyectos/' ? 3 : 0, `${route}: project details open over the listings only`);
+  for (const id of dialogs) {
+    assert.match(html, new RegExp(`<a\\b(?=[^>]*data-dialog="${id}")(?=[^>]*href="/proyectos/[^"]+/")`, 'u'), `${route}: ${id} opens from a link that also works without JavaScript`);
+    for (const page of ['proceso', 'arquitectura', 'implementacion', 'componentes']) assert(html.includes(`id="${id}-${page}"`), `${route}: ${id} includes ${page}`);
+  }
   assert(!/Web estática|Sitio web estático/iu.test(html), `${route}: no unnecessary static-site heading`);
   assert.match(html, /class="masthead__punctuation"[^>]*>;<\/span>/u, `${route}: shared semicolon wordmark`);
   if (cases.includes(route)) {
@@ -34,7 +40,9 @@ for (const route of routes) {
     const illustrative = route === '/plantillas/aplicacion-web/' || route === '/plantillas/backend/';
     assert.equal((html.match(/<img(?:\s|>)/gu) ?? []).length, illustrative ? 0 : 1, `${route}: keep only the hero project image`);
     const architectureViews = [...html.matchAll(/<svg\b(?=[^>]*class="architecture-map__)[^>]*>[\s\S]*?<\/svg>/gu)].map(match => match[0]);
-    assert.equal(architectureViews.length, 2, `${route}: desktop and mobile maps`);
+    // Real projects add the map of their folders; examples keep only the runtime map.
+    assert.equal(architectureViews.length, illustrative ? 2 : 4, `${route}: desktop and mobile maps`);
+    assert.equal(html.includes('class="tree"'), !illustrative, `${route}: component tree`);
     for (const svg of architectureViews) {
       assert(!/<title\b|\stitle=/u.test(svg), `${route}: no native map tooltip`);
       assert.match(svg, /aria-label="[^"]+"/u, `${route}: map keeps an accessible name`);
@@ -50,6 +58,7 @@ for (const route of routes) {
     }
     if (!(href.startsWith('/') || href.startsWith('#')) || href.startsWith('//')) continue;
     const url = new URL(href, `https://local.test${route}`);
+    if (/\.\w+$/u.test(url.pathname)) { await stat(join(output, url.pathname)); continue; }
     const destination = await getPage(url.pathname);
     if (url.hash) assert(destination.includes(`id="${decodeURIComponent(url.hash.slice(1))}"`), `${route}: broken anchor ${href}`);
   }
@@ -63,7 +72,12 @@ assert.match(homepage, /href="\/proyectos\/tenso-lonas-peru\/"/u, 'Tenso card li
 assert.match(homepage, /href="\/proyectos\/"[^>]*>.*?Ver todos los proyectos/su, 'Homepage links to the complete project listing');
 assert.match(homepage, /<h1[^>]*>Desarrollador full stack<\/h1>/u, 'Homepage states the current role');
 assert(!/backend junior/iu.test(homepage), 'Homepage has no trace of the previous role');
-assert.equal((homepage.match(/<details class="paper__fold"/gu) ?? []).length, 3, 'Every published project unfolds without JavaScript');
+assert.match(homepage, /<p class="intro-copy__lead">Desarrollador full stack/u, 'The front page opens with the role');
+assert(!/<figcaption>[^<]*(?:Fig\.|autor)/iu.test(homepage), 'The portrait has no caption');
+assert.match(homepage, /href="\/cv-adrian-marchan\.pdf"[^>]*\sdownload/u, 'The CV can be downloaded');
+const resume = await readFile(join(output, 'cv-adrian-marchan.pdf'));
+assert.equal(resume.subarray(0, 5).toString('latin1'), '%PDF-', 'The CV is a PDF');
+assert.equal((resume.toString('latin1').match(/\/Type \/Page\b/gu) ?? []).length <= 2, true, 'The CV stays within two pages');
 const listing = await getPage('/proyectos/');
 assert(!listing.includes('card__number'), 'Project listing cards have no numbering');
 assert.equal((listing.match(/class="paper"/gu) ?? []).length, 3, 'Listing includes the three completed projects');

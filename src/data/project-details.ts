@@ -84,6 +84,49 @@ export const templateStudies: ProjectCaseStudy[] = [
         { from: 'browser', to: 'whatsapp', label: 'Abrir conversación' },
       ],
     },
+    codeMap: {
+      title: 'Carpetas del código de ANDEC Coberturas',
+      groups: [{ id: 'server', label: 'Servidor · Hostinger' }],
+      nodes: [
+        { id: 'content', label: 'content/', role: 'Contenido escrito', technology: 'servicios · productos · proyectos · blog', kind: 'custom', column: 0, row: 0 },
+        { id: 'lib', label: 'lib/', role: 'Lógica', technology: 'productos.ts · schema.ts · blog.ts', kind: 'custom', column: 1, row: 0 },
+        { id: 'layouts', label: 'layouts/', role: 'Estructura común', technology: 'Base.astro', kind: 'custom', column: 2, row: 0 },
+        { id: 'data', label: 'data/', role: 'Datos de la empresa', technology: 'empresa.ts · tarjetas.ts', kind: 'custom', column: 0, row: 1 },
+        { id: 'components', label: 'components/', role: 'Interfaz', technology: 'Header · TarjetaProducto · Faq', kind: 'custom', column: 1, row: 1 },
+        { id: 'pages', label: 'pages/', role: 'Frontend: rutas del sitio', technology: 'productos/[slug] · contacto', kind: 'custom', column: 2, row: 1 },
+        { id: 'scripts', label: 'scripts/', role: 'Interacción', technology: 'catalogo.ts', kind: 'custom', column: 0, row: 2 },
+        { id: 'form', label: 'Formulario', role: 'Cotización', technology: 'components/Formulario.astro', kind: 'custom', column: 1, row: 2 },
+        { id: 'api', label: 'api/', role: 'Validar y enviar el correo', technology: 'enviar.php', kind: 'custom', column: 2, row: 2, group: 'server' },
+      ],
+      edges: [
+        { from: 'content', to: 'lib', label: 'Fichas MDX' },
+        { from: 'lib', to: 'layouts', label: 'SEO y esquemas' },
+        { from: 'lib', to: 'components', label: 'Consultas' },
+        { from: 'data', to: 'components', label: 'Teléfono, marca' },
+        { from: 'layouts', to: 'pages', label: 'Envuelve la página' },
+        { from: 'components', to: 'pages', label: 'Bloques' },
+        { from: 'scripts', to: 'components', label: 'Filtra tarjetas' },
+        { from: 'form', to: 'components', label: 'Es un bloque más' },
+        { from: 'form', to: 'api', label: 'POST · respuesta', bidirectional: true },
+      ],
+    },
+    componentTree: {
+      caption: 'Las piezas que arman la página de un producto.',
+      root: { name: 'Página de producto', file: 'pages/productos/[slug]', shape: 'page', children: [
+        { name: 'Base', file: 'layouts/Base', shape: 'layout', children: [
+          { name: 'Cabecera', file: 'Header', shape: 'header' },
+          { name: 'Pie', file: 'Footer', shape: 'footer' },
+          { name: 'WhatsApp', file: 'BotonWhatsApp', shape: 'button' },
+        ] },
+        { name: 'Ficha técnica', file: 'productos/FichaTecnica', shape: 'table' },
+        { name: 'Tarjeta de producto', file: 'productos/TarjetaProducto', shape: 'card', children: [
+          { name: 'Foto', file: 'Foto', shape: 'photo' },
+        ] },
+        { name: 'Formulario', file: 'Formulario', shape: 'form', children: [
+          { name: 'Envío', file: 'api/enviar.php', shape: 'server' },
+        ] },
+      ] },
+    },
     modules: andecModules,
     decisions: [
       {
