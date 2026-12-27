@@ -6,6 +6,10 @@ import tensoPreview from '../assets/projects/tenso.webp';
 import andecQuote from '../assets/projects/andec-cotizacion.webp';
 import evoxProduct from '../assets/projects/evox-producto.webp';
 import tensoGallery from '../assets/projects/tenso-galeria.webp';
+import mochePreview from '../assets/projects/moche.webp';
+import mocheMenu from '../assets/projects/moche-carta.webp';
+import gridoPreview from '../assets/projects/grido.webp';
+import gridoFlavor from '../assets/projects/grido-sabor.webp';
 import type { ProjectTemplate } from '../types/project-details';
 
 export interface PortfolioImage {
@@ -23,8 +27,6 @@ export interface Project {
   date?: string;
   summary: string;
   technologies: string[];
-  /** What was done, starting with the action. Printed in the CV. */
-  highlights?: string[];
   image?: PortfolioImage;
   /** Second capture: the printed photo dissolves into it, as decoration. */
   imageAfter?: ImageMetadata;
@@ -104,11 +106,6 @@ export const projects: Project[] = [
     summary:
       'Web corporativa para una empresa de coberturas industriales. Presenta sus servicios, catálogo de productos y obras realizadas, con formulario de cotización y contacto por WhatsApp.',
     technologies: ['Astro', 'TypeScript', 'Tailwind CSS', 'MDX'],
-    highlights: [
-      'Diseñé y desarrollé la primera web del negocio, con servicios, catálogo de productos y obras realizadas.',
-      'Organicé el contenido en colecciones MDX con esquemas tipados, que generan cada página al compilar.',
-      'Programé el formulario de cotización con un endpoint propio en PHP que valida los datos y envía el correo.',
-    ],
     image: { src: andecPreview, alt: 'Portada de ANDEC Coberturas, con sus servicios de coberturas industriales' },
     imageAfter: andecQuote,
     siteUrl: 'https://andeccoberturas.com/',
@@ -123,11 +120,6 @@ export const projects: Project[] = [
     summary:
       'Ecommerce de mobiliario de oficina, sillas ergonómicas y equipos de proyección. Incluye catálogo por categorías, carrito y proceso de compra con funcionalidades personalizadas.',
     technologies: ['WordPress', 'WooCommerce', 'Bricks', 'PHP', 'JavaScript', 'CSS'],
-    highlights: [
-      'Rediseñé la tienda sobre WooCommerce para ordenar el catálogo y permitir la compra sin registro.',
-      'Programé un plugin propio en PHP: carrito lateral, entrega por UBIGEO, pago QR y acceso con código.',
-      'Creé Shop the Look, un plugin que enlaza puntos de una escena con los productos de la tienda.',
-    ],
     image: { src: evoxPreview, alt: 'Portada del ecommerce EVOX, especializado en mobiliario de oficina' },
     imageAfter: evoxProduct,
     siteUrl: 'https://evox.com.pe/',
@@ -142,14 +134,36 @@ export const projects: Project[] = [
     summary:
       'Sitio corporativo para una empresa de toldos, carpas y coberturas de lona a medida. Reúne sus servicios y proyectos realizados, con solicitudes de cotización y contacto directo.',
     technologies: ['Astro', 'TypeScript', 'Tailwind CSS', 'PHP'],
-    highlights: [
-      'Desarrollé la web de servicios y proyectos del negocio, con una estructura orientada al SEO.',
-      'Separé el contenido en Markdown tipado y centralicé metadatos y datos estructurados.',
-      'Programé un formulario de cotización en PHP con verificación Turnstile y envío por SMTP.',
-    ],
     image: { src: tensoPreview, alt: 'Portada de Tenso Lonas Perú con una cobertura instalada sobre un patio deportivo' },
     imageAfter: tensoGallery,
     siteUrl: 'https://tensolonasperu.com/',
+  },
+  {
+    id: 'restaurante-moche',
+    template: 'static',
+    detailsUrl: '/proyectos/restaurante-moche/',
+    title: 'Restaurante Moche',
+    kind: 'personal',
+    category: 'Propuesta · Web para restaurante',
+    summary:
+      'Propuesta de web para un restaurante de comida trujillana con cinco locales en Lima. Tiene carta con precios, reservas por WhatsApp y un panel para editar los platos sin tocar el código.',
+    technologies: ['Astro', 'JavaScript', 'GSAP', 'Sanity'],
+    image: { src: mochePreview, alt: 'Portada de la propuesta para Restaurante Moche, con un pulpo a la parrilla' },
+    imageAfter: mocheMenu,
+    demoUrl: 'https://restaurante-moche-liard.vercel.app/',
+  },
+  {
+    id: 'grido',
+    template: 'static',
+    detailsUrl: '/proyectos/grido/',
+    title: 'Grido Santa Catalina',
+    kind: 'personal',
+    category: 'Prototipo · Web en 3D',
+    summary:
+      'Prototipo para una heladería: 38 sabores en 3D que cambian con el scroll, un pote que se llena con lo que eliges y el pedido listo para WhatsApp. Aún en desarrollo, con datos de muestra.',
+    technologies: ['Three.js', 'JavaScript', 'GSAP', 'Vite'],
+    image: { src: gridoPreview, alt: 'Portada del prototipo de Grido: un cono con tres bolas de helado en 3D' },
+    imageAfter: gridoFlavor,
   },
   {
     id: 'proyecto-04',
@@ -167,6 +181,17 @@ export const publishedProjects = projects.filter(project => project.siteUrl || p
 
 /** Most recent first. Add a new position as another entry. */
 export const experience: ExperienceEntry[] = [
+  {
+    title: 'Desarrollador full stack',
+    organization: 'Megatravel Perú',
+    period: 'Agosto 2026 — Actualidad',
+    entries: [
+      'Desarrollé la web corporativa de la empresa y un portal para clientes, donde se gestionan los paquetes y programas de viaje.',
+      'Implementé un CMS a medida para editar el contenido digital de la web y del portal de clientes.',
+      'Implementé otro CMS a medida en el panel de administración, donde el equipo sube sus programas en detalle.',
+      'Trabajo con Next.js y NestJS en un proyecto privado.',
+    ],
+  },
   {
     title: 'Desarrollador independiente',
     period: '2025 — Actualidad',

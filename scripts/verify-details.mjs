@@ -3,9 +3,9 @@ import { readFile, stat } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 
 const output = resolve('dist');
-const cases = ['/plantillas/estatica/', '/plantillas/ecommerce/', '/plantillas/aplicacion-web/', '/plantillas/backend/', '/proyectos/andec-coberturas/', '/proyectos/evox/', '/proyectos/tenso-lonas-peru/'];
+const cases = ['/plantillas/estatica/', '/plantillas/ecommerce/', '/plantillas/aplicacion-web/', '/plantillas/backend/', '/proyectos/andec-coberturas/', '/proyectos/evox/', '/proyectos/tenso-lonas-peru/', '/proyectos/restaurante-moche/', '/proyectos/grido/'];
 const routes = ['/', '/proyectos/', '/plantillas/', ...cases];
-const publishedCases = new Set(['/proyectos/andec-coberturas/', '/proyectos/evox/']);
+const publishedCases = new Set(['/proyectos/andec-coberturas/', '/proyectos/evox/', '/proyectos/restaurante-moche/', '/proyectos/grido/']);
 const readRoute = path => readFile(join(output, path, 'index.html'), 'utf8');
 const pageCache = new Map();
 const getPage = async path => {
@@ -23,7 +23,7 @@ for (const route of routes) {
   assert.equal(new Set(ids).size, ids.length, `${route}: duplicate HTML/SVG IDs`);
   assert(!/visual-viewer|data-expand-visual|data-visual-source/iu.test(html), `${route}: no visual enlargement controls`);
   const dialogs = [...html.matchAll(/<dialog\b[^>]*\sid="([^"]+)"/gu)].map(match => match[1]);
-  assert.equal(dialogs.length, route === '/' || route === '/proyectos/' ? 3 : 0, `${route}: project details open over the listings only`);
+  assert.equal(dialogs.length, route === '/' || route === '/proyectos/' ? 5 : 0, `${route}: project details open over the listings only`);
   for (const id of dialogs) {
     assert.match(html, new RegExp(`<a\\b(?=[^>]*data-dialog="${id}")(?=[^>]*href="/proyectos/[^"]+/")`, 'u'), `${route}: ${id} opens from a link that also works without JavaScript`);
     for (const page of ['proceso', 'arquitectura', 'implementacion', 'componentes']) assert(html.includes(`id="${id}-${page}"`), `${route}: ${id} includes ${page}`);
@@ -80,9 +80,16 @@ assert.equal(resume.subarray(0, 5).toString('latin1'), '%PDF-', 'The CV is a PDF
 assert.equal((resume.toString('latin1').match(/\/Type \/Page\b/gu) ?? []).length <= 2, true, 'The CV stays within two pages');
 const listing = await getPage('/proyectos/');
 assert(!listing.includes('card__number'), 'Project listing cards have no numbering');
-assert.equal((listing.match(/class="paper"/gu) ?? []).length, 3, 'Listing includes the three completed projects');
+assert.equal((listing.match(/class="paper"/gu) ?? []).length, 5, 'Listing includes every project with a case');
 assert(!listing.includes('Proyecto personal'), 'Unfinished placeholder is not a completed project');
 assert.match(listing, /href="\/proyectos\/tenso-lonas-peru\/"/u, 'Listing links to Tenso details');
+const moche = await getPage('/proyectos/restaurante-moche/');
+assert.match(moche, /No es su web oficial/u, 'Moche is presented as a proposal');
+const grido = await getPage('/proyectos/grido/');
+assert.match(grido, /de muestra/u, 'Grido is presented as a prototype with sample data');
+assert(!/class="case-actions"[^>]*>\s*<a/u.test(grido), 'Grido has no public site to link');
+assert.match(homepage, /Megatravel Perú/u, 'Homepage lists the current position');
+for (const route of routes) assert(!/github\.com\/[^"]*megatravel/iu.test(await getPage(route)), `${route}: the Megatravel code stays private`);
 const tenso = await getPage('/proyectos/tenso-lonas-peru/');
 assert.match(tenso, /Markdown/u);
 assert.match(tenso, /Turnstile/u);
@@ -120,4 +127,4 @@ for (const route of ['/plantillas/aplicacion-web/', '/plantillas/backend/']) {
   assert(!/href="https?:\/\//u.test(html), `${route}: examples must not invent live destinations`);
 }
 await stat(join(output, 'licenses/bootstrap-icons.txt'));
-console.log('✓ ANDEC and EVOX documented; Tenso integration pending; four template variants consistent.');
+console.log('✓ ANDEC, EVOX, Moche and Grido documented; Tenso integration pending; four template variants consistent.');

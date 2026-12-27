@@ -1,6 +1,7 @@
 import {
-  siAstro, siClaude, siCloudflare, siCss, siGit, siGithubactions, siJavascript, siMarkdown, siMdx, siNestjs,
-  siNextdotjs, siOpenjdk, siPhp, siPostgresql, siSpringboot, siTailwindcss, siTypescript, siWordpress, siZod,
+  siAstro, siClaude, siCloudflare, siCss, siGit, siGithubactions, siGsap, siJavascript, siMarkdown, siMdx, siNestjs, siNodedotjs,
+  siNextdotjs, siOpenjdk, siPhp, siPostgresql, siReact, siSanity, siSpringboot, siTailwindcss, siThreedotjs, siTypescript,
+  siVercel, siVite, siWhatsapp, siWordpress, siZod,
 } from 'simple-icons';
 
 export interface TechIcon {
@@ -34,6 +35,14 @@ export const techIcons: Record<string, TechIcon> = {
   WooCommerce: line('M6 8h12l1 12H5L6 8Zm3 3V6a3 3 0 0 1 6 0v5', '#77476f'),
   MDX: { path: siMdx.path, ink: '#211f1c' },
   Markdown: { path: siMarkdown.path, ink: '#211f1c' },
+  'Three.js': { path: siThreedotjs.path, ink: '#211f1c' },
+  GSAP: { path: siGsap.path, ink: '#3f7a1f' },
+  Vite: { path: siVite.path, ink: '#6a45c2' },
+  Sanity: { path: siSanity.path, ink: '#b8341f' },
+  React: { path: siReact.path, ink: '#1a7487' },
+  Vercel: { path: siVercel.path, ink: '#211f1c' },
+  'Node.js': { path: siNodedotjs.path, ink: '#47772c' },
+  'Enlace wa.me': { path: siWhatsapp.path, ink: '#1f7a45' },
   Zod: { path: siZod.path, ink: '#2c5aa8' },
   Turnstile: { path: siCloudflare.path, ink: '#b0601a' },
   'Claude Code': { path: siClaude.path, ink: '#b9573a' },

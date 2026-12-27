@@ -1,6 +1,8 @@
 import { andecModules, webAppModules, backendModules } from './project-modules';
 import { evoxCaseStudy } from './evox-case-study';
 import { tensoCaseStudy } from './tenso-case-study';
+import { mocheCaseStudy } from './moche-case-study';
+import { gridoCaseStudy } from './grido-case-study';
 import andecPreview from '../assets/projects/andec.webp';
 import type { ProjectCaseStudy, ProjectTemplate } from '../types/project-details';
 
@@ -235,4 +237,4 @@ export const templateStudies: ProjectCaseStudy[] = [
 ];
 
 /** Real cases may share a template without becoming another template variant. */
-export const caseStudies: ProjectCaseStudy[] = [...templateStudies, tensoCaseStudy];
+export const caseStudies: ProjectCaseStudy[] = [...templateStudies, tensoCaseStudy, mocheCaseStudy, gridoCaseStudy];

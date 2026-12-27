@@ -45,7 +45,7 @@ const sections = [
           {study.repositoryUrl && <Action href={study.repositoryUrl} label="Ver repositorio" icon="github" />}
         </div>
       </div>
-      <ProjectVisual id="portada-visual" transitionName={study.projectId && !preview ? `foto-${study.projectId}` : undefined} title={study.image ? `Portada de ${study.title}` : 'Vista ilustrativa del template'} caption={study.image ? 'Captura del sitio publicado.' : 'Esquema de presentación. No corresponde a un proyecto realizado.'}>
+      <ProjectVisual id="portada-visual" transitionName={study.projectId && !preview ? `foto-${study.projectId}` : undefined} title={study.image ? `Portada de ${study.title}` : 'Vista ilustrativa del template'} caption={study.image ? (study.siteUrl ? 'Captura del sitio publicado.' : 'Captura del proyecto en desarrollo.') : 'Esquema de presentación. No corresponde a un proyecto realizado.'}>
         {study.image ? <Image class="case-cover" src={study.image.src} alt={study.image.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 90vw, 48vw" loading="eager" format="webp" /> : <TemplateScene template={study.template} />}
       </ProjectVisual>
     </section>

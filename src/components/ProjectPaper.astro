@@ -22,7 +22,7 @@ const dialogId = `detalle-${project.id}`;
     <p class="paper__summary">{project.summary}</p>
     <TechList items={project.technologies} label="Tecnologías del proyecto" />
     <div class="paper__actions">
-      <Action href={project.siteUrl ?? project.demoUrl} label={project.siteUrl ? 'Visitar página' : 'Ver demo'} variant="solid" icon="arrow" />
+      {(project.siteUrl || project.demoUrl) && <Action href={project.siteUrl ?? project.demoUrl} label={project.siteUrl ? 'Visitar página' : 'Ver demo'} variant="solid" icon="arrow" />}
       {project.detailsUrl && <a class="action action--outline paper__open" href={project.detailsUrl} data-dialog={study && dialogId} aria-label={`Más detalles de ${project.title}`}>Más detalles <Icon name="expand" size={16} /></a>}
     </div>
   </div>

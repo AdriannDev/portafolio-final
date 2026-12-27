@@ -2,6 +2,15 @@
 
 Este registro describe la versión actual y separa las comprobaciones automáticas de las revisiones visuales anteriores. Última revisión: **27 de diciembre de 2026**.
 
+## Moche, Grido y Megatravel Perú · 27 de diciembre
+
+- Añadidos Restaurante Moche (propuesta) y Grido Santa Catalina (prototipo), con capturas de su compilación local, modal y ficha. Sus mapas de carpetas se contrastaron con los `import` de cada repositorio.
+- Moche: compilación correcta y ocho pruebas superadas. Grido: compilación correcta y quince pruebas superadas.
+- Añadido el puesto en Megatravel Perú, sin arquitectura ni enlaces al código por ser un proyecto privado. El verificador lo comprueba.
+- El CV presenta solo perfil, experiencia, formación y habilidades: ya no detalla cada proyecto. Ocupa una página.
+- `npm run validate`: sin errores; build de 13 páginas y el PDF; doce rutas verificadas.
+- Inicio, listado y ficha de Grido a 320, 360, 768, 1000 y 1180 px sin desbordamiento horizontal, incluidas las cuatro páginas de su modal.
+
 ## Portada original, CV generado y modal de proyectos · 27 de diciembre
 
 - Recuperada la portada en recuadro, con la fotografía a color y sin pie. El CV se genera en cada build y ocupa una página A4 con texto seleccionable.

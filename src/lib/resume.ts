@@ -1,5 +1,5 @@
 import PDFDocument from 'pdfkit';
-import { education, experience, profile, publication, publishedProjects, softSkills, toolGroups } from '../data/portfolio';
+import { education, experience, profile, publication, softSkills, toolGroups } from '../data/portfolio';
 
 /*
  * Harvard-style resume: one column, one serif, black on white, real text and no
@@ -114,14 +114,6 @@ export function renderResume(): Promise<Uint8Array<ArrayBuffer>> {
     if (index) space(5);
     entry(job.title, { text: job.period }, job.organization);
     bullets(job.entries);
-  });
-
-  section('Proyectos');
-  publishedProjects.forEach((project, index) => {
-    if (index) space(5);
-    const link = project.siteUrl ?? project.demoUrl;
-    entry(project.title, link ? { text: bare(link), link } : undefined, `${project.category}. ${project.technologies.join(', ')}`);
-    bullets(project.highlights ?? [project.summary]);
   });
 
   section('Formación');

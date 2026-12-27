@@ -36,7 +36,7 @@ const pages = [
       {study.componentTree && <section class="edition__page" id={`${id}-componentes`} aria-label="Componentes"><p class="edition__caption">{study.componentTree.caption}</p><ComponentTree tree={study.componentTree.root} /></section>}
     </div>
     <footer class="edition__foot">
-      <Action href={project.siteUrl ?? project.demoUrl} label={project.siteUrl ? 'Visitar página' : 'Ver demo'} variant="solid" icon="arrow" />
+      {(project.siteUrl || project.demoUrl) && <Action href={project.siteUrl ?? project.demoUrl} label={project.siteUrl ? 'Visitar página' : 'Ver demo'} variant="solid" icon="arrow" />}
       {project.detailsUrl && <a href={project.detailsUrl}>Abrir la ficha completa</a>}
     </footer>
     <div class="edition__shade" data-shade aria-hidden="true"></div>

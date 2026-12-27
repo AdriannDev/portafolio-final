@@ -24,6 +24,8 @@ Las fichas se centran en **cómo se desarrolló cada proyecto**. Incluyen una im
 | [ANDEC Coberturas](https://andeccoberturas.com/) | Primera presencia web del negocio, servicios, catálogo y solicitudes de cotización | Astro, TypeScript, Tailwind CSS, MDX y PHP |
 | [EVOX](https://evox.com.pe/) | Modernización de un ecommerce con componentes y plugins propios para catálogo, compra y entrega | WordPress, WooCommerce, Bricks, PHP, JavaScript y CSS |
 | [Tenso Lonas Perú](https://tensolonasperu.com/) | Web de servicios y proyectos con contenido tipado, enfoque SEO y formulario de cotización | Astro, TypeScript, Tailwind CSS, Markdown y PHP |
+| [Restaurante Moche](https://restaurante-moche-liard.vercel.app/) | Propuesta de web con carta, reservas por WhatsApp y panel de contenido. No es la web oficial del restaurante | Astro, JavaScript, GSAP y Sanity |
+| Grido Santa Catalina | Prototipo de heladería con 38 sabores en 3D y armado del pedido. Usa datos de muestra | Three.js, JavaScript, GSAP y Vite |
 
 En cada ficha se diferencia el desarrollo propio de las funciones aportadas por las plataformas e integraciones.
 
@@ -33,7 +35,7 @@ En cada ficha se diferencia el desarrollo propio de las funciones aportadas por 
 2. **Sistema editorial.** Se definieron colores, fuentes locales, espaciado, profundidad y componentes reutilizables, con adaptación a móvil, tablet y escritorio.
 3. **Contenido y componentes.** El perfil, las tarjetas y los casos técnicos se separaron de la presentación mediante datos e interfaces TypeScript. Inicio y listado comparten las mismas tarjetas.
 4. **Interacción y animación.** Se implementaron ilustraciones SVG con CSS y GSAP: personajes, símbolo giratorio, Octocat, escenas de Astro, Next.js, NestJS y PostgreSQL, diagramas con recorrido y el modal que se despliega. Un control permite pausar el movimiento y se respeta la preferencia de movimiento reducido.
-5. **Documentación de proyectos.** Se prepararon cuatro variantes para sitios web, ecommerce, aplicaciones con backend y APIs. ANDEC, EVOX y Tenso presentan casos reales; las variantes de aplicación y API son ejemplos identificados para futuros trabajos.
+5. **Documentación de proyectos.** Se prepararon cuatro variantes para sitios web, ecommerce, aplicaciones con backend y APIs. ANDEC, EVOX y Tenso presentan trabajos para clientes; Moche y Grido, una propuesta y un prototipo; las variantes de aplicación y API son ejemplos identificados para futuros trabajos.
 6. **Revisión.** Se comprobaron la presentación responsive, navegación por teclado, enlaces, estructura de las fichas y compilación de producción. GitHub Actions ejecuta las comprobaciones del proyecto.
 
 ## Criterios de implementación

@@ -14,7 +14,7 @@ Edita `src/data/portfolio.ts`. Los datos personales son contenido público inclu
 
 `profile.fullName` solo se imprime en el CV. La fecha de `publication` es un dato editorial, no se actualiza con el reloj del visitante. El icono de cada herramienta se busca por su nombre en `src/data/tech-icons.ts`; sin icono se muestra solo el texto. Añade únicamente herramientas y experiencia que correspondan al perfil.
 
-El CV se genera solo: cada build lo escribe con `profile`, `experience`, `publishedProjects`, `education`, `toolGroups` y `softSkills`. Sigue el formato Harvard, de una columna, sin foto ni iconos, para que lo lean personas y sistemas de selección (ATS). Al añadir un puesto a `experience` aparece en la página y en el CV. En `highlights` de cada proyecto, empieza cada línea con la acción realizada. El botón «Escríbeme» utiliza `whatsappUrl`. Usa direcciones HTTPS completas para redes y WhatsApp.
+El CV se genera solo: cada build lo escribe con `profile`, `experience`, `education`, `toolGroups` y `softSkills`. Sigue el formato Harvard, de una columna, sin foto ni iconos, para que lo lean personas y sistemas de selección (ATS). Al añadir un puesto a `experience` aparece en la página y en el CV. Los proyectos no se imprimen en el CV: se consultan en el sitio. El botón «Escríbeme» utiliza `whatsappUrl`. Usa direcciones HTTPS completas para redes y WhatsApp.
 
 ## Retrato y capturas
 
@@ -52,7 +52,7 @@ Añade un elemento tipado como `Project` a `projects`:
 
 `kind` describe la autoría (`freelance` o `personal`); `template` describe la solución (`static`, `ecommerce`, `web-app` o `backend`). No son equivalentes.
 
-- En tarjetas `freelance`, `siteUrl` habilita «Visitar página»; en tarjetas `personal`, `demoUrl` habilita «Ver demo».
+- En tarjetas `freelance`, `siteUrl` habilita «Visitar página»; en tarjetas `personal`, `demoUrl` habilita «Ver demo». Sin ninguno de los dos, la tarjeta muestra solo «Más detalles».
 - `detailsUrl` habilita «Más detalles» y debe apuntar a una ficha generada.
 - `imageAfter` es opcional: una segunda captura decorativa con la que alterna la portada.
 - El modal aparece cuando existe una ficha real con el mismo identificador; si no, «Más detalles» abre `detailsUrl`.
