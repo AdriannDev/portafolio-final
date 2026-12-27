@@ -69,13 +69,14 @@ La leyenda distingue `custom` (desarrollo propio), `platform` (base tecnológica
 
 `src/scripts/portfolio.ts` añade dos mejoras sobre el HTML existente:
 
-- **Movimiento:** gestiona `data-motion-state`, observa ilustraciones con `IntersectionObserver`, responde a `visibilitychange` y `prefers-reduced-motion`, y guarda la pausa en `localStorage` bajo `daily-post:motion-paused`. Si el almacenamiento falla, mantiene la preferencia durante la visita.
+- **Movimiento:** gestiona `data-motion-state`, observa ilustraciones con `IntersectionObserver`, y responde a `visibilitychange` y `prefers-reduced-motion`. No hay control de pausa ni almacenamiento.
 - **Navegación:** mide la cabecera con `ResizeObserver`, conserva visible la franja de navegación, reserva espacio para anclas y actualiza la sección activa. Los eventos de scroll se agrupan mediante `requestAnimationFrame`.
 
 `src/scripts/motion.ts` contiene las animaciones con GSAP y solo lee el estado que gestiona `portfolio.ts`:
 
 - **Escenas:** cada elemento con `data-scene` tiene una línea de tiempo que se crea al entrar en pantalla y se pausa al salir. Los dibujos de proceso y arquitectura se completan antes de pausarse.
-- **Modal de proyecto:** el enlace «Más detalles» abre un `<dialog>` nativo que se despliega como una hoja. Se cierra con Escape, con el botón o fuera de la hoja, y devuelve el foco al enlace.
+- **Modal de proyecto:** el enlace «Más detalles» abre un `<dialog>` nativo que se despliega como una hoja. Se cierra con Escape, con el botón o fuera de la hoja, y devuelve el foco al enlace. Mientras está abierto, CSS reserva el ancho de la barra de desplazamiento con `--scrollbar`; así la página no se mueve al abrir ni al cerrar.
+- **Esquina de las hojas:** al pasar el cursor, la esquina se enrolla sobre un cilindro imaginario. En reposo, en pantallas táctiles y con movimiento reducido la hoja queda plana.
 - **Mapa de carpetas:** al señalar una carpeta se atenúan las conexiones ajenas.
 - **Páginas interiores:** convierte los apartados en pestañas accesibles con teclado.
 

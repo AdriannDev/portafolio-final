@@ -34,7 +34,7 @@ En cada ficha se diferencia el desarrollo propio de las funciones aportadas por 
 1. **Definición visual.** Se partió de mockups con estructura de periódico, manteniendo su composición, jerarquía y orden de lectura.
 2. **Sistema editorial.** Se definieron colores, fuentes locales, espaciado, profundidad y componentes reutilizables, con adaptación a móvil, tablet y escritorio.
 3. **Contenido y componentes.** El perfil, las tarjetas y los casos técnicos se separaron de la presentación mediante datos e interfaces TypeScript. Inicio y listado comparten las mismas tarjetas.
-4. **Interacción y animación.** Se implementaron ilustraciones SVG con CSS y GSAP: personajes, símbolo giratorio, Octocat, escenas de Astro, Next.js, NestJS y PostgreSQL, diagramas con recorrido y el modal que se despliega. Un control permite pausar el movimiento y se respeta la preferencia de movimiento reducido.
+4. **Interacción y animación.** Se implementaron ilustraciones SVG con CSS y GSAP: personajes, símbolo giratorio, Octocat, escenas de Astro, Next.js, NestJS y PostgreSQL, diagramas con recorrido y el modal que se despliega. La esquina de cada hoja se dobla al pasar el cursor y se respeta la preferencia de movimiento reducido.
 5. **Documentación de proyectos.** Se prepararon cuatro variantes para sitios web, ecommerce, aplicaciones con backend y APIs. ANDEC, EVOX y Tenso presentan trabajos para clientes; Moche y Grido, una propuesta y un prototipo; las variantes de aplicación y API son ejemplos identificados para futuros trabajos.
 6. **Revisión.** Se comprobaron la presentación responsive, navegación por teclado, enlaces, estructura de las fichas y compilación de producción. GitHub Actions ejecuta las comprobaciones del proyecto.
 
