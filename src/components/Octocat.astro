@@ -73,13 +73,10 @@ const eyeClipId = `${id}-eyes`;
   .octocat-eyelids { transform-box: fill-box; transform-origin: center; }
   /* Static by default: no JavaScript means a complete, forward-looking pose. */
   :global(html[data-motion-state='running']) .octocat-head,
-  :global(html[data-motion-state='paused']) .octocat-head,
   :global(html[data-motion-state='hidden']) .octocat-head { animation: octocat-look 14s var(--ease-in-out) infinite; }
   :global(html[data-motion-state='running']) .octocat-pupils,
-  :global(html[data-motion-state='paused']) .octocat-pupils,
   :global(html[data-motion-state='hidden']) .octocat-pupils { animation: octocat-gaze 14s var(--ease-in-out) infinite; }
   :global(html[data-motion-state='running']) .octocat-eyelids,
-  :global(html[data-motion-state='paused']) .octocat-eyelids,
   :global(html[data-motion-state='hidden']) .octocat-eyelids { animation: octocat-blink 7s linear infinite; }
 
   @keyframes octocat-look {

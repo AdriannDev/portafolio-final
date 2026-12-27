@@ -187,9 +187,8 @@ export const experience: ExperienceEntry[] = [
     period: 'Agosto 2026 — Actualidad',
     entries: [
       'Desarrollé la web corporativa de la empresa y un portal para clientes, donde se gestionan los paquetes y programas de viaje.',
-      'Implementé un CMS a medida para editar el contenido digital de la web y del portal de clientes.',
-      'Implementé otro CMS a medida en el panel de administración, donde el equipo sube sus programas en detalle.',
-      'Trabajo con Next.js y NestJS en un proyecto privado.',
+      'Implementé un CMS a medida para editar el contenido digital de la web y del portal de clientes, junto con un panel de administración donde el equipo carga en detalle los programas que maneja.',
+      'Digitalicé documentos que se usaban de forma manual, para centralizar la información y automatizar su carga.',
     ],
   },
   {
@@ -206,8 +205,8 @@ export const experience: ExperienceEntry[] = [
 export const education = {
   program: 'Ingeniería de Software',
   institution: 'Universidad Tecnológica del Perú',
-  period: '2021 — Actualidad',
-  status: 'En curso',
+  period: '2021 — 2026',
+  status: 'Concluida en diciembre de 2026',
 };
 
 /** The four technologies illustrated in the panorama, in the order a request crosses them. */
@@ -225,8 +224,9 @@ export const toolGroups: ToolGroup[] = [
   { title: 'Datos', items: ['PostgreSQL', 'SQL', 'Modelado de datos'] },
   { title: 'Arquitecturas', items: ['Generación estática', 'Renderizado en servidor', 'Cliente-servidor', 'Por capas', 'Modular', 'MVC', 'Consumo de APIs', 'Plugins y hooks', 'POO'] },
   { title: 'Tiendas y contenido', items: ['WordPress', 'WooCommerce', 'SEO'] },
-  { title: 'Inteligencia artificial', items: ['Claude Code', 'OpenAI Codex'] },
+  { title: 'Inteligencia artificial', items: ['Claude Code', 'OpenAI Codex', 'Orquestación de agentes', 'Manejo de agentes'] },
   { title: 'CI/CD', items: ['Git', 'GitHub Actions'] },
+  { title: 'Idiomas', items: ['Inglés intermedio'] },
 ];
 
 export const softSkills: string[] = [

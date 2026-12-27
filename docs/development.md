@@ -31,19 +31,19 @@ Las hojas de proyecto comparten estructura y enlaces en inicio y listado. «Más
 
 | Elemento | Comportamiento |
 | --- | --- |
-| Personaje del hero | Recorrido horizontal de 14 segundos en su franja, que comparte con el cohete de Astro |
+| Personaje del hero | Recorrido horizontal de 14 segundos en su franja |
 | Personaje de experiencia | Mirada y parpadeo en un ciclo de 6 segundos |
 | Símbolo de Claude | Giro continuo de 24 segundos |
 | Java | Trazado inicial de 1,6 segundos y vapor de 3 segundos |
 | Octocat sobre el CV | Mirada frente/laterales de 14 segundos y parpadeo de 7 segundos |
 | Cabecera | Letras que se imprimen una a una al cargar |
-| Proyectos | La captura alterna con una segunda vista; el modal se despliega en 0,85 segundos |
+| Proyectos | La captura alterna con una segunda vista; el modal se despliega en 0,85 segundos y la esquina de la hoja se dobla al pasar el cursor |
 | Proceso y arquitectura | Trazado de los dibujos y un punto que recorre cada conexión en su sentido real |
 | Astro, Next.js, NestJS y PostgreSQL | Una escena por tecnología que explica su papel |
 
-Las ilustraciones decorativas se pausan fuera de pantalla, con la pestaña oculta o por el control global. La preferencia de movimiento reducido prevalece. Octocat reserva su espacio y no captura clics ni foco.
+Las ilustraciones decorativas se pausan fuera de pantalla, o con la pestaña oculta. La preferencia de movimiento reducido prevalece. Octocat reserva su espacio y no captura clics ni foco.
 
-Para añadir un bucle en CSS, aplica `data-motion`; para una escena con GSAP, aplica `data-scene` y regístrala en `src/scripts/motion.ts`. En ambos casos, comprueba la pose completa sin JavaScript. Evita añadir otro controlador de pausa o almacenamiento paralelo.
+Para añadir un bucle en CSS, aplica `data-motion`; para una escena con GSAP, aplica `data-scene` y regístrala en `src/scripts/motion.ts`. En ambos casos, comprueba la pose completa sin JavaScript. Evita añadir otro controlador del estado de movimiento.
 
 ## Accesibilidad y composición
 
@@ -61,7 +61,7 @@ Estas medidas forman parte de la implementación. No equivalen a una certificaci
 1. Ejecutar `npm ci` tras clonar o cambiar el lockfile, y `npm run dev` para trabajar.
 2. Editar datos, componentes o estilos en su ubicación compartida.
 3. Revisar la página afectada a 360, 768 y 1440 px; comprobar teclado, textos largos, anclas y estados pendientes.
-4. Para cambios de movimiento, comprobar pausa, movimiento reducido, clics repetidos al abrir y cerrar el modal y ausencia de JavaScript.
+4. Para cambios de movimiento, comprobar movimiento reducido, clics repetidos al abrir y cerrar el modal y ausencia de JavaScript.
 5. Ejecutar `npm run validate` y revisar la salida con `npm run preview`.
 6. Revisar `git diff --check`, actualizar documentación cuando cambie el comportamiento y crear un commit con alcance concreto.
 

@@ -1,37 +1,12 @@
 const root = document.documentElement;
-const preferenceKey = 'daily-post:motion-paused';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const toggle = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');
-const toggleLabel = document.querySelector<HTMLElement>('[data-motion-label]');
-let paused = false;
-
-try { paused = localStorage.getItem(preferenceKey) === 'true'; } catch { /* Storage is optional. */ }
 
 function syncMotion() {
-  const reduced = reducedMotion.matches;
-  root.dataset.motionState = reduced ? 'reduced' : paused ? 'paused' : document.hidden ? 'hidden' : 'running';
-  if (toggle) {
-    toggle.hidden = false;
-    toggle.disabled = reduced;
-    toggle.setAttribute('aria-pressed', String(paused || reduced));
-    toggle.title = reduced ? 'Se respeta la preferencia de movimiento reducido de tu dispositivo.' : '';
-  }
-  if (toggleLabel) toggleLabel.textContent = reduced ? 'Movimiento reducido' : paused ? 'Reanudar animaciones' : 'Pausar animaciones';
+  root.dataset.motionState = reducedMotion.matches ? 'reduced' : document.hidden ? 'hidden' : 'running';
 }
 
-toggle?.addEventListener('click', () => {
-  paused = !paused;
-  try { localStorage.setItem(preferenceKey, String(paused)); } catch { /* Keep the in-memory preference. */ }
-  syncMotion();
-});
 reducedMotion.addEventListener('change', syncMotion);
 document.addEventListener('visibilitychange', syncMotion);
-window.addEventListener('storage', event => {
-  if (event.key === preferenceKey || event.key === null) {
-    paused = event.newValue === 'true';
-    syncMotion();
-  }
-});
 
 const motionElements = document.querySelectorAll<HTMLElement>('[data-motion]');
 if ('IntersectionObserver' in window) {

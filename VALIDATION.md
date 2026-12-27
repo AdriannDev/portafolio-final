@@ -2,6 +2,15 @@
 
 Este registro describe la versión actual y separa las comprobaciones automáticas de las revisiones visuales anteriores. Última revisión: **27 de diciembre de 2026**.
 
+## Correcciones de contenido y movimiento · 27 de diciembre
+
+- Retirada la nave que cruzaba bajo la portada: al terminar quedaba asomada en el borde derecho. La nave de la herramienta Astro vuelve a su posición y ya no se corta.
+- Al cerrar el modal la página saltaba 7,5 px durante un cuadro. Se midió cuadro a cuadro a 1000 y 1440 px con barra de desplazamiento visible: la página no cambia de posición al abrir ni al cerrar con Escape, doble Escape, botón o clic fuera.
+- Las hojas de proyecto quedan planas en reposo; con cursor, la esquina se dobla.
+- Retirado el control de pausa. Se conservan la pausa fuera de pantalla y el movimiento reducido.
+- Actualizados Megatravel Perú, formación (2021 — 2026), idiomas, inteligencia artificial e iconos de Java, WooCommerce, OpenAI Codex y consumo de APIs.
+- `npm run validate`: sin errores; doce rutas verificadas.
+
 ## Moche, Grido y Megatravel Perú · 27 de diciembre
 
 - Añadidos Restaurante Moche (propuesta) y Grido Santa Catalina (prototipo), con capturas de su compilación local, modal y ficha. Sus mapas de carpetas se contrastaron con los `import` de cada repositorio.

@@ -6,7 +6,7 @@ gsap.registerPlugin(DrawSVGPlugin, MotionPathPlugin);
 
 /*
  * Decorative scenes loop only while they are visible and motion is running.
- * portfolio.ts owns that state (pause button, reduced motion, hidden tab) in
+ * portfolio.ts owns that state (reduced motion, hidden tab) in
  * <html data-motion-state>. Every scene is complete in the HTML, so nothing
  * here is needed to read the page.
  */
@@ -17,16 +17,6 @@ const all = <T extends Element = SVGElement>(scope: Element, selector: string) =
 type Scene = (element: HTMLElement) => gsap.core.Timeline | undefined;
 
 const scenes: Record<string, Scene> = {
-  ship(element) {
-    const lane = element.parentElement!;
-    const timeline = gsap.timeline({ repeat: -1, repeatDelay: 5, delay: 1.5 });
-    timeline.set(element, { autoAlpha: 1, rotation: 90 });
-    timeline.fromTo(element, { x: 0 }, { x: () => -lane.clientWidth - 80, duration: 0 }, 0);
-    timeline.to(element, { x: 60, duration: 7, ease: 'power1.in' }, 0.01);
-    timeline.to(element, { y: -9, duration: 0.9, repeat: 7, yoyo: true, ease: 'sine.inOut' }, 0.01);
-    timeline.to(all(element, '[data-flame]'), { scaleY: 1.35, transformOrigin: '50% 0%', duration: 0.12, repeat: 57, yoyo: true }, 0.01);
-    return timeline;
-  },
   photo(element) {
     const images = all<HTMLImageElement>(element, 'img');
     const timeline = gsap.timeline({ repeat: -1 });
@@ -188,18 +178,78 @@ document.querySelectorAll<HTMLAnchorElement>('[data-dialog]').forEach(link => {
   link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    // The page keeps its width when its scrollbar goes away.
-    document.body.style.borderRight = `${innerWidth - root.clientWidth}px solid transparent`;
+    // CSS fills the gap of the scrollbar while the dialog is open, so the page never moves.
+    root.style.setProperty('--scrollbar', `${innerWidth - root.clientWidth}px`);
     dialog.showModal();
     dialog.querySelector('[data-pages]')!.scrollTop = 0;
     unfold();
   });
   dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
-  dialog.addEventListener('close', () => { turn?.kill(); dialog.removeAttribute('data-closing'); document.body.style.borderRight = ''; gsap.set([sheet, shade], { clearProps: 'all' }); });
+  dialog.addEventListener('close', () => { turn?.kill(); dialog.removeAttribute('data-closing'); gsap.set([sheet, shade], { clearProps: 'all' }); });
   dialog.addEventListener('click', event => {
     if (event.target === dialog || (event.target as Element).closest('[data-close]')) close();
   });
 });
+
+/*
+ * The corner of a project sheet turns over like paper. The sheet rolls around an
+ * invisible cylinder: each point is placed by its distance to the line where the
+ * paper leaves the table, so the roll, the back of the page and its edges agree.
+ */
+const corner = 170;
+const direction = { x: 0.62, y: 0.785 };
+
+function turnCorner(drawing: SVGSVGElement, depth: number) {
+  drawing.style.visibility = depth > 0.5 ? 'visible' : 'hidden';
+  if (depth <= 0.5) return;
+  const radius = Math.min(depth * 0.19, 15);
+  const quarter = (Math.PI * radius) / 2;
+  const roll = (distance: number) => distance < 2 * quarter ? radius * Math.sin(distance / radius) : 2 * quarter - distance;
+  const place = (side: 'right' | 'bottom', distance: number) => {
+    const along = (depth - distance) / (side === 'right' ? direction.y : direction.x);
+    const moved = roll(distance) - distance;
+    const x = corner - (side === 'bottom' ? along : 0) + direction.x * moved;
+    const y = corner - (side === 'right' ? along : 0) + direction.y * moved;
+    return `${x.toFixed(2)} ${y.toFixed(2)}`;
+  };
+  const edge = (side: 'right' | 'bottom', from: number, to: number) => Array.from({ length: 15 }, (_, step) => place(side, from + ((to - from) * step) / 14));
+  const draw = (name: string, path: string) => drawing.querySelector(`[data-fold="${name}"]`)!.setAttribute('d', path);
+  const [right, bottom] = [corner - depth / direction.y, corner - depth / direction.x];
+  const back = `M${[...edge('right', quarter, depth), ...edge('bottom', depth, quarter)].join('L')}Z`;
+  draw('table', `M${corner} ${right}V${corner}H${bottom}Z`);
+  draw('lift', `M${[...edge('right', 0, quarter), ...edge('bottom', quarter, 0)].join('L')}Z`);
+  draw('edges', `M${edge('right', 0, quarter).join('L')}M${edge('bottom', 0, quarter).join('L')}`);
+  draw('shadow', back);
+  draw('back', back);
+  // Both shades run across the roll, from the table to the tip of the page.
+  const across = (name: string, from: number, to: number) => {
+    const shade = drawing.querySelector(`[data-shade="${name}"]`)!;
+    const origin = { x: corner - direction.x * depth, y: corner - direction.y * depth };
+    shade.setAttribute('x1', String(origin.x + direction.x * from)); shade.setAttribute('y1', String(origin.y + direction.y * from));
+    shade.setAttribute('x2', String(origin.x + direction.x * to)); shade.setAttribute('y2', String(origin.y + direction.y * to));
+  };
+  across('lift', 0, radius);
+  across('back', radius, 2 * quarter - depth);
+  across('table', radius, depth);
+}
+
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.querySelectorAll<HTMLElement>('.paper').forEach(paper => {
+    const drawing = paper.querySelector<SVGSVGElement>('.paper__corner')!;
+    const open = paper.querySelector<HTMLElement>('.paper__open');
+    const page = { depth: 0 };
+    const turn = (depth: number) => {
+      if (!running()) depth = 0;
+      gsap.to(page, { depth, duration: depth ? 0.75 : 0.5, ease: depth ? 'power3.out' : 'power2.inOut', overwrite: true, onUpdate: () => turnCorner(drawing, page.depth) });
+    };
+    paper.addEventListener('pointerenter', () => turn(52));
+    paper.addEventListener('pointerleave', () => turn(0));
+    open?.addEventListener('pointerenter', () => turn(84));
+    open?.addEventListener('pointerleave', () => turn(52));
+    open?.addEventListener('focus', () => { if (open.matches(':focus-visible')) turn(84); });
+    open?.addEventListener('blur', () => turn(paper.matches(':hover') ? 52 : 0));
+  });
+}
 
 /* Folder maps: pointing at a folder leaves only its own connections in ink. */
 document.querySelectorAll<HTMLElement>('[data-focus-map]').forEach(map => {
