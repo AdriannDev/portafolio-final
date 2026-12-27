@@ -4,13 +4,15 @@ interface Props {
   title: string;
   caption?: string;
   class?: string;
+  /** Pairs the photograph with the one on the project card during navigation. */
+  transitionName?: string;
 }
 
-const { id, title, caption, class: className } = Astro.props;
+const { id, title, caption, class: className, transitionName } = Astro.props;
 ---
 
 <figure id={id} class:list={['project-visual', className]}>
-  <div class="project-visual__content">
+  <div class="project-visual__content" style={transitionName && `view-transition-name: ${transitionName}`}>
     <slot />
   </div>
   <figcaption class="project-visual__caption">

@@ -7,6 +7,8 @@ El contexto de ANDEC, EVOX y Tenso se completó con la explicación directa del 
 | ANDEC Coberturas | Definición, diseño, construcción e integración documentadas |
 | EVOX | Definición, diseño, construcción e integración documentadas |
 | Tenso Lonas Perú | Definición, diseño y construcción documentadas; integración por confirmar |
+| Restaurante Moche | Propuesta documentada desde su código; falta la aprobación del restaurante |
+| Grido Santa Catalina | Prototipo documentado desde su código; precios, contacto y horario son de muestra |
 
 «Por documentar» se refiere a esa confirmación del proceso, no a una funcionalidad necesariamente pendiente de programar. Las fichas no muestran las anotaciones internas de evidencia ni galerías de producto.
 
@@ -43,6 +45,18 @@ El módulo `evox-core/includes/account-auth.php`, su cliente `assets/account-aut
 Ese módulo es independiente de carrito, checkout y pagos. La ficha no presenta el código de correo como un paso obligatorio de compra ni afirma que se haya comprobado el envío de códigos en producción. El mapa añade el módulo de cuenta y su conexión con los datos de usuarios dentro del entorno WordPress/PHP.
 
 Las fases iniciales están documentadas con el relato del autor. Los módulos y decisiones distinguen las personalizaciones de EVOX de productos, carrito, stock y pedidos aportados por WooCommerce. Rapidez y reducción de pasos se describen como objetivos; no se presentan métricas de mejora.
+
+## Restaurante Moche
+
+- Es una propuesta: no debe presentarse como la web oficial. El botón «Ver demo» lleva a la versión de prueba en Vercel, que pide a los buscadores no mostrarla.
+- La ficha describe el recorrido del contenido (Sanity, `traer.mjs`, Astro) y las reservas por WhatsApp. No menciona resultados ni pedidos reales.
+- Si el restaurante la aprueba, cambia la categoría y el texto de `portfolio.ts` y `moche-case-study.ts`, y usa `siteUrl` con el dominio definitivo.
+
+## Grido Santa Catalina
+
+- Es un prototipo sin publicar, por eso no tiene botón para visitarlo. Los precios, el teléfono, la dirección y el horario son de muestra.
+- La ficha se centra en el desarrollo: geometría y material del helado, estado del pote, mensajes y respaldo sin 3D.
+- Al publicarlo, añade `siteUrl` o `demoUrl` y actualiza las capturas.
 
 ## Tenso Lonas Perú
 

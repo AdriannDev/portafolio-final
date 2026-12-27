@@ -3,9 +3,9 @@ import { readFile, stat } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 
 const output = resolve('dist');
-const cases = ['/plantillas/estatica/', '/plantillas/ecommerce/', '/plantillas/aplicacion-web/', '/plantillas/backend/', '/proyectos/andec-coberturas/', '/proyectos/evox/', '/proyectos/tenso-lonas-peru/'];
+const cases = ['/plantillas/estatica/', '/plantillas/ecommerce/', '/plantillas/aplicacion-web/', '/plantillas/backend/', '/proyectos/andec-coberturas/', '/proyectos/evox/', '/proyectos/tenso-lonas-peru/', '/proyectos/restaurante-moche/', '/proyectos/grido/'];
 const routes = ['/', '/proyectos/', '/plantillas/', ...cases];
-const publishedCases = new Set(['/proyectos/andec-coberturas/', '/proyectos/evox/']);
+const publishedCases = new Set(['/proyectos/andec-coberturas/', '/proyectos/evox/', '/proyectos/restaurante-moche/', '/proyectos/grido/']);
 const readRoute = path => readFile(join(output, path, 'index.html'), 'utf8');
 const pageCache = new Map();
 const getPage = async path => {
@@ -21,7 +21,13 @@ for (const route of routes) {
   assert.equal((html.match(/<h1(?:\s|>)/gu) ?? []).length, 1, `${route}: one primary heading`);
   const ids = [...html.matchAll(/\sid="([^"]+)"/gu)].map(match => match[1]);
   assert.equal(new Set(ids).size, ids.length, `${route}: duplicate HTML/SVG IDs`);
-  assert(!/visual-viewer|data-expand-visual|data-visual-source|<dialog/iu.test(html), `${route}: no visual enlargement controls or modal`);
+  assert(!/visual-viewer|data-expand-visual|data-visual-source/iu.test(html), `${route}: no visual enlargement controls`);
+  const dialogs = [...html.matchAll(/<dialog\b[^>]*\sid="([^"]+)"/gu)].map(match => match[1]);
+  assert.equal(dialogs.length, route === '/' || route === '/proyectos/' ? 5 : 0, `${route}: project details open over the listings only`);
+  for (const id of dialogs) {
+    assert.match(html, new RegExp(`<a\\b(?=[^>]*data-dialog="${id}")(?=[^>]*href="/proyectos/[^"]+/")`, 'u'), `${route}: ${id} opens from a link that also works without JavaScript`);
+    for (const page of ['proceso', 'arquitectura', 'implementacion', 'componentes']) assert(html.includes(`id="${id}-${page}"`), `${route}: ${id} includes ${page}`);
+  }
   assert(!/Web estática|Sitio web estático/iu.test(html), `${route}: no unnecessary static-site heading`);
   assert.match(html, /class="masthead__punctuation"[^>]*>;<\/span>/u, `${route}: shared semicolon wordmark`);
   if (cases.includes(route)) {
@@ -34,7 +40,9 @@ for (const route of routes) {
     const illustrative = route === '/plantillas/aplicacion-web/' || route === '/plantillas/backend/';
     assert.equal((html.match(/<img(?:\s|>)/gu) ?? []).length, illustrative ? 0 : 1, `${route}: keep only the hero project image`);
     const architectureViews = [...html.matchAll(/<svg\b(?=[^>]*class="architecture-map__)[^>]*>[\s\S]*?<\/svg>/gu)].map(match => match[0]);
-    assert.equal(architectureViews.length, 2, `${route}: desktop and mobile maps`);
+    // Real projects add the map of their folders; examples keep only the runtime map.
+    assert.equal(architectureViews.length, illustrative ? 2 : 4, `${route}: desktop and mobile maps`);
+    assert.equal(html.includes('class="tree"'), !illustrative, `${route}: component tree`);
     for (const svg of architectureViews) {
       assert(!/<title\b|\stitle=/u.test(svg), `${route}: no native map tooltip`);
       assert.match(svg, /aria-label="[^"]+"/u, `${route}: map keeps an accessible name`);
@@ -50,28 +58,44 @@ for (const route of routes) {
     }
     if (!(href.startsWith('/') || href.startsWith('#')) || href.startsWith('//')) continue;
     const url = new URL(href, `https://local.test${route}`);
+    if (/\.\w+$/u.test(url.pathname)) { await stat(join(output, url.pathname)); continue; }
     const destination = await getPage(url.pathname);
     if (url.hash) assert(destination.includes(`id="${decodeURIComponent(url.hash.slice(1))}"`), `${route}: broken anchor ${href}`);
   }
   console.log(`✓ ${route}: navigation, IDs, static visuals and metadata`);
 }
 const homepage = await getPage('/');
-assert(!/project-card__number|FIG\. 0[1-4]/u.test(homepage), 'Homepage project cards have no numbering');
+assert(!/card__number|FIG\. 0[1-4]/u.test(homepage), 'Homepage project cards have no numbering');
 assert.match(homepage, /href="\/proyectos\/andec-coberturas\/"/u, 'ANDEC card links to the implemented case');
 assert.match(homepage, /href="\/proyectos\/evox\/"/u, 'EVOX card links to the implemented case');
 assert.match(homepage, /href="\/proyectos\/tenso-lonas-peru\/"/u, 'Tenso card links to its implemented case');
 assert.match(homepage, /href="\/proyectos\/"[^>]*>.*?Ver todos los proyectos/su, 'Homepage links to the complete project listing');
+assert.match(homepage, /<h1[^>]*>Desarrollador full stack<\/h1>/u, 'Homepage states the current role');
+assert(!/backend junior/iu.test(homepage), 'Homepage has no trace of the previous role');
+assert.match(homepage, /<p class="intro-copy__lead">Desarrollador full stack/u, 'The front page opens with the role');
+assert(!/<figcaption>[^<]*(?:Fig\.|autor)/iu.test(homepage), 'The portrait has no caption');
+assert.match(homepage, /href="\/cv-adrian-marchan\.pdf"[^>]*\sdownload/u, 'The CV can be downloaded');
+const resume = await readFile(join(output, 'cv-adrian-marchan.pdf'));
+assert.equal(resume.subarray(0, 5).toString('latin1'), '%PDF-', 'The CV is a PDF');
+assert.equal((resume.toString('latin1').match(/\/Type \/Page\b/gu) ?? []).length <= 2, true, 'The CV stays within two pages');
 const listing = await getPage('/proyectos/');
-assert(!listing.includes('project-card__number'), 'Project listing cards have no numbering');
-assert.equal((listing.match(/class="project-card"/gu) ?? []).length, 3, 'Listing includes the three completed projects');
+assert(!listing.includes('card__number'), 'Project listing cards have no numbering');
+assert.equal((listing.match(/class="paper"/gu) ?? []).length, 5, 'Listing includes every project with a case');
 assert(!listing.includes('Proyecto personal'), 'Unfinished placeholder is not a completed project');
 assert.match(listing, /href="\/proyectos\/tenso-lonas-peru\/"/u, 'Listing links to Tenso details');
+const moche = await getPage('/proyectos/restaurante-moche/');
+assert.match(moche, /No es su web oficial/u, 'Moche is presented as a proposal');
+const grido = await getPage('/proyectos/grido/');
+assert.match(grido, /de muestra/u, 'Grido is presented as a prototype with sample data');
+assert(!/class="case-actions"[^>]*>\s*<a/u.test(grido), 'Grido has no public site to link');
+assert.match(homepage, /Megatravel Perú/u, 'Homepage lists the current position');
+for (const route of routes) assert(!/github\.com\/[^"]*megatravel/iu.test(await getPage(route)), `${route}: the Megatravel code stays private`);
 const tenso = await getPage('/proyectos/tenso-lonas-peru/');
 assert.match(tenso, /Markdown/u);
 assert.match(tenso, /Turnstile/u);
 assert.match(tenso, /SMTP/u);
 assert.match(tenso, /api\/cotizar.php/u);
-assert.equal((tenso.match(/class="process-status"/gu) ?? []).length, 1, 'Tenso retains its pending integration phase');
+assert.equal((tenso.match(/>Por documentar</gu) ?? []).length, 1, 'Tenso retains its pending integration phase');
 for (const route of ['/proyectos/andec-coberturas/', '/plantillas/estatica/', '/proyectos/evox/', '/plantillas/ecommerce/']) {
   const html = await getPage(route);
   assert(!html.includes('Por documentar'), `${route}: author-confirmed definition and design have no pending labels`);
@@ -103,4 +127,4 @@ for (const route of ['/plantillas/aplicacion-web/', '/plantillas/backend/']) {
   assert(!/href="https?:\/\//u.test(html), `${route}: examples must not invent live destinations`);
 }
 await stat(join(output, 'licenses/bootstrap-icons.txt'));
-console.log('✓ ANDEC and EVOX documented; Tenso integration pending; four template variants consistent.');
+console.log('✓ ANDEC, EVOX, Moche and Grido documented; Tenso integration pending; four template variants consistent.');

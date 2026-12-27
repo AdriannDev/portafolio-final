@@ -2,11 +2,11 @@
 import displayFont from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2?url';
 import textFont from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-standard-normal.woff2?url';
 import '../styles/global.css';
-import { profile, publication } from '../data/portfolio';
+import { publication } from '../data/portfolio';
 interface Props { title?: string; description?: string; noIndex?: boolean; }
 const {
-  title = `${profile.name ?? publication.title} · Desarrollador backend`,
-  description = 'Portafolio de ingeniería de software con especialización en backend. Java, Spring Boot, APIs REST y bases de datos relacionales. Lima, Perú.',
+  title = `${publication.title} · Desarrollador full stack`,
+  description = 'Portafolio de Adrian, desarrollador full stack en Lima, Perú. Astro, Next.js, NestJS, PostgreSQL, arquitectura, modelado de datos y APIs.',
   noIndex = false,
 } = Astro.props;
 const socialImage = Astro.site ? new URL('/og-image.png', Astro.site).href : '/og-image.png';
@@ -17,7 +17,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#F5F0E6" />
+    <meta name="theme-color" content="#F4EEE1" />
     <meta name="color-scheme" content="light" />
     <meta name="description" content={description} />
     {noIndex && <meta name="robots" content="noindex, follow" />}
@@ -28,7 +28,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={socialImage} />
-    <meta property="og:image:alt" content="Daily Post · Ingeniería de software con enfoque backend" />
+    <meta property="og:image:alt" content="Adrian Dev; Desarrollador full stack" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -47,6 +47,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <div class="newspaper"><slot /></div>
     <script>
       import '../scripts/portfolio';
+      import '../scripts/motion';
     </script>
   </body>
 </html>

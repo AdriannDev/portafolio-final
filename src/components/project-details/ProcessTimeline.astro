@@ -1,17 +1,27 @@
 ---
 import type { ProcessStage } from '../../types/project-details';
-interface Props { stages: ProcessStage[]; }
-const { stages } = Astro.props;
+interface Props {
+  stages: ProcessStage[];
+  /** Drawing, name and pieces only; the full text stays in the project page. */
+  visual?: boolean;
+}
+const { stages, visual = false } = Astro.props;
+// Definition, design, construction and integration: one drawing per stage.
+const drawings = [
+  'M10 6h20v28H10V6Zm5 8h10m-10 6h10m-10 6h6m9 4 6-6 3 3-6 6-4 1 1-4Z',
+  'M5 8h30v24H5V8Zm0 7h30M16 15v17m5-11h9m-9 5h6',
+  'm13 12-8 8 8 8m14-16 8 8-8 8M23 8l-6 24',
+  'M5 14h11v12H5V14Zm19 0h11v12H24V14Zm-8 6h8M10 14V7h20v7M10 26v7h20v-7',
+];
 ---
-<ol class="process-timeline" aria-label="Etapas del desarrollo">
-  {stages.map((stage, index) => <li class:list={['process-stage', `process-stage--${stage.status}`]}>
-    <div class="process-stage__top"><span class="eyebrow">Fase {String(index + 1).padStart(2, '0')}</span><span aria-hidden="true">↗</span></div>
-    <h3>{stage.title}</h3>
-    <div class:list={['process-artifact', `process-artifact--${index + 1}`]}>
-      <span class="process-artifact__register" aria-hidden="true">{['OBJETIVO', 'ESTRUCTURA', 'CONSTRUCCIÓN', 'INTEGRACIÓN'][index]}</span>
-      {stage.artifact?.length && <ul>{stage.artifact.map(item => <li>{item}</li>)}</ul>}
+<ol class:list={['process', visual && 'process--visual']} aria-label="Etapas del desarrollo" data-scene="process">
+  {stages.map((stage, index) => <li class="process__stage" data-stage>
+    <svg class="process__drawing" viewBox="0 0 40 40" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path data-draw d={drawings[index % drawings.length]} /></svg>
+    <div class="process__copy">
+      <p class="process__title">{stage.title}</p>
+      {!visual && <p>{stage.caption}</p>}
+      {!!stage.artifact?.length && <ul class="process__pieces">{stage.artifact.map(item => <li>{item}</li>)}</ul>}
+      {stage.status === 'pending' && <small class="pending-note">Por documentar</small>}
     </div>
-    <p>{stage.caption}</p>
-    {stage.status === 'pending' && <small class="process-status">Por documentar</small>}
   </li>)}
 </ol>

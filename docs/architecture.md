@@ -2,7 +2,7 @@
 
 ## Generación y ejecución
 
-Astro compila las páginas a HTML, CSS, JavaScript e imágenes optimizadas. `astro.config.mjs` define `output: 'static'` y rutas con barra final. No hay API, autenticación, CMS, base de datos ni llamadas a los proyectos externos para generar la página.
+Astro compila las páginas a HTML, CSS, JavaScript e imágenes optimizadas. `astro.config.mjs` define `output: 'static'` y rutas con barra final. El CV es un archivo más del build. No hay API, autenticación, CMS, base de datos ni llamadas a los proyectos externos para generar la página.
 
 ```mermaid
 flowchart LR
@@ -12,7 +12,7 @@ flowchart LR
   A --> B[Compilación Astro]
   B --> H[dist: HTML y recursos]
   H --> N[Navegador]
-  J[portfolio.ts] --> N
+  J[portfolio.ts y motion.ts] --> N
 ```
 
 Las tecnologías PHP, WooCommerce, PostgreSQL o Redis que aparecen en las fichas describen otros proyectos o ejemplos. No son dependencias de ejecución del portafolio.
@@ -24,7 +24,11 @@ Las tecnologías PHP, WooCommerce, PostgreSQL o Redis que aparecen en las fichas
 | `src/layouts/Newspaper.astro` | HTML en español, estilos globales, fuentes locales, metadatos y script compartido |
 | `src/pages/index.astro` | Componer presentación, proyectos, experiencia, formación, herramientas y contacto |
 | `src/components/SiteHeader.astro` y `SiteFooter.astro` | Marca, navegación, regreso y control de movimiento |
-| `src/components/ProjectCard.astro` | Tarjeta compartida por portada y listado, acciones y doblez |
+| `src/components/ProjectPaper.astro` | Hoja de proyecto compartida por portada y listado; «Más detalles» abre su modal |
+| `src/components/ProjectDialog.astro` | Modal con proceso, arquitectura, implementación y componentes en diagramas |
+| `src/lib/resume.ts` y `src/pages/cv-adrian-marchan.pdf.ts` | CV en PDF, generado en cada build con los datos de `portfolio.ts` |
+| `src/components/TechPanorama.astro`, `Parade.astro` y `AstroShip.astro` | Escenas animadas de las tecnologías |
+| `src/components/TechIcon.astro` y `src/data/tech-icons.ts` | Icono de cada tecnología, insertado como SVG durante el build |
 | `src/components/Action.astro` | Enlaces disponibles, protección de enlaces externos y estados pendientes |
 | `src/components/ContactPanel.astro` | Accesos de contacto, Octocat y botón de CV |
 | `src/data/portfolio.ts` | Perfil, publicación, tarjetas, experiencia, formación y herramientas |
@@ -40,15 +44,15 @@ Las tecnologías PHP, WooCommerce, PostgreSQL o Redis que aparecen en las fichas
 
 `src/pages/plantillas/[template].astro` genera las cuatro vistas de `templateStudies` usando su `slug`. ANDEC y EVOX también sirven como referencias de sus variantes; Tenso reutiliza la variante `static` sin crear una quinta plantilla.
 
-`publishedProjects` filtra las tarjetas que tienen `siteUrl`, `demoUrl` o `detailsUrl`. El marcador personal sigue visible en inicio, pero no aparece en el listado de trabajos disponibles.
+`publishedProjects` filtra las tarjetas que tienen `siteUrl`, `demoUrl` o `detailsUrl`. El marcador personal no se muestra en inicio ni en el listado hasta que tenga un destino.
 
 ## Estructura de una ficha
 
 `ProjectDetails.astro` compone la portada y estos bloques:
 
 1. `ProcessTimeline`: definición, diseño, construcción e integración con una descripción breve y piezas del desarrollo.
-2. `ArchitectureMap`: conexiones reales y responsabilidad de los componentes, sin pie de auditoría ni texto emergente.
-3. `ImplementationModules`: desarrollo propio frente a base tecnológica, archivos y dependencias.
+2. `ArchitectureMap` con `codeMap`: las carpetas del código y lo que cada una aporta a otra. Los ejemplos, sin `codeMap`, muestran aquí el flujo de ejecución.
+3. Implementación: el flujo de ejecución (`architecture`), el árbol de piezas (`ComponentTree`) e `ImplementationModules` con desarrollo propio frente a base tecnológica, archivos y dependencias.
 4. Decisiones técnicas opcionales: necesidad, elección y efecto.
 
 `ProjectVisual.astro` presenta únicamente el visual del hero. No hay galerías adicionales. Los mapas mantienen un nombre accesible con `aria-label` y una descripción de sus nodos y conexiones con `aria-describedby` y `<desc>`; no utilizan `<title>` de SVG para evitar el tooltip nativo.
@@ -68,7 +72,14 @@ La leyenda distingue `custom` (desarrollo propio), `platform` (base tecnológica
 - **Movimiento:** gestiona `data-motion-state`, observa ilustraciones con `IntersectionObserver`, responde a `visibilitychange` y `prefers-reduced-motion`, y guarda la pausa en `localStorage` bajo `daily-post:motion-paused`. Si el almacenamiento falla, mantiene la preferencia durante la visita.
 - **Navegación:** mide la cabecera con `ResizeObserver`, conserva visible la franja de navegación, reserva espacio para anclas y actualiza la sección activa. Los eventos de scroll se agrupan mediante `requestAnimationFrame`.
 
-Sin JavaScript, el contenido, enlaces e ilustraciones permanecen disponibles; la cabecera queda en el flujo y las ilustraciones estáticas. Las animaciones se definen en CSS.
+`src/scripts/motion.ts` contiene las animaciones con GSAP y solo lee el estado que gestiona `portfolio.ts`:
+
+- **Escenas:** cada elemento con `data-scene` tiene una línea de tiempo que se crea al entrar en pantalla y se pausa al salir. Los dibujos de proceso y arquitectura se completan antes de pausarse.
+- **Modal de proyecto:** el enlace «Más detalles» abre un `<dialog>` nativo que se despliega como una hoja. Se cierra con Escape, con el botón o fuera de la hoja, y devuelve el foco al enlace.
+- **Mapa de carpetas:** al señalar una carpeta se atenúan las conexiones ajenas.
+- **Páginas interiores:** convierte los apartados en pestañas accesibles con teclado.
+
+Sin JavaScript, el contenido, enlaces e ilustraciones permanecen disponibles: «Más detalles» lleva a la ficha, que contiene los mismos diagramas. La cabecera queda en el flujo y las ilustraciones estáticas.
 
 ## Imágenes, fuentes y metadatos
 
@@ -78,6 +89,6 @@ Playfair Display y Source Serif 4 se empaquetan desde Fontsource y se sirven loc
 
 El layout solo genera canonical y URLs sociales absolutas cuando se configura `Astro.site`. Una ficha es borrador si es un ejemplo o alguna fase está `pending`; los borradores y las vistas de plantilla reciben `noindex, follow`.
 
-ANDEC y EVOX completaron sus fases de definición y diseño con el relato del autor. Sus fichas reales pueden indexarse conforme a esa regla; las referencias de plantilla mantienen `noindex`. Tenso conserva una fase de integración pendiente.
+ANDEC y EVOX completaron sus fases de definición y diseño con el relato del autor. Sus fichas reales pueden indexarse conforme a esa regla; las referencias de plantilla mantienen `noindex`. Tenso conserva una fase de integración pendiente. Moche y Grido se documentan desde su código y se presentan como propuesta y prototipo.
 
 En el mapa de EVOX, el acceso por correo es un módulo propio dentro del entorno WordPress/PHP. EVOX Core lo carga y sus usuarios y sesiones se apoyan en WordPress y WooCommerce. Este módulo de cuentas no valida de forma obligatoria el checkout ni sustituye el motor comercial.

@@ -1,0 +1,63 @@
+---
+import { mainTechnologies } from '../data/portfolio';
+import { techIcons } from '../data/tech-icons';
+import AstroShip from './AstroShip.astro';
+const rows = [0, 1, 2, 3];
+---
+<div class="panorama">
+  {mainTechnologies.map(({ id, name, use }) => (
+    <figure class={`panorama__scene panorama__scene--${id}`} data-scene={id}>
+      <svg viewBox="0 0 280 236" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <defs><pattern id={`hatch-${id}`} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><path d="M0 0v5" stroke="var(--rule)" stroke-width="1" /></pattern></defs>
+
+        {id === 'astro' && <>
+          <g data-stars stroke="var(--rule)">{[[38, 26], [84, 62], [204, 34], [246, 84], [52, 112], [226, 128], [186, 92], [96, 10]].map(([x, y]) => <path d={`M${x} ${y - 5}v10M${x - 5} ${y}h10`} />)}</g>
+          <rect x="46" y="166" width="188" height="62" fill="var(--paper)" />
+          <path d="M46 178h188" />
+          <g stroke="none">
+            <rect data-block x="56" y="187" width="76" height="32" fill="url(#hatch-astro)" />
+            <rect data-block x="142" y="187" width="82" height="7" fill="var(--ink)" />
+            <rect data-block x="142" y="200" width="62" height="5" fill="var(--rule)" />
+            <rect data-island x="142" y="211" width="34" height="9" fill="#8b3a86" />
+          </g>
+          <g data-ship transform="translate(100 40)"><AstroShip size={80} /></g>
+        </>}
+
+        {id === 'next' && <>
+          <g data-page-back><rect x="78" y="112" width="152" height="112" fill="var(--paper-deep)" /></g>
+          <g data-page-front>
+            <rect x="54" y="122" width="152" height="106" fill="var(--paper)" />
+            <path d="M54 136h152" />
+            <g stroke="none">
+              <rect x="64" y="146" width="44" height="72" fill="url(#hatch-next)" />
+              {rows.map(row => <rect data-stream x="118" y={148 + row * 19} width={row % 2 ? 54 : 76} height="8" fill={row === 1 ? 'var(--coral)' : 'var(--ink)'} />)}
+            </g>
+          </g>
+          <g data-coin stroke="none" fill="var(--ink)" transform="translate(140 56) scale(3.3) translate(-12 -12)"><circle cx="12" cy="12" r="11.6" fill="var(--paper)" /><path d={techIcons['Next.js'].path} /></g>
+        </>}
+
+        {id === 'nest' && <>
+          <g data-cat stroke="none" fill={techIcons.NestJS.ink} transform="translate(98 8) scale(3.5)"><path d={techIcons.NestJS.path} /></g>
+          <path data-route d="M8 184H272" stroke-dasharray="3 6" stroke="var(--rule)" />
+          {[[24, 'Controlador'], [106, 'Servicio'], [188, 'Módulo']].map(([x, label]) => <g data-layer>
+            <rect x={x} y="156" width="70" height="56" fill="var(--paper)" />
+            <path d={`M${Number(x) + 10} 172h50M${Number(x) + 10} 182h34`} stroke="var(--rule)" />
+            <text x={Number(x) + 35} y="203" text-anchor="middle" stroke="none" fill="var(--ink)" font-size="10.5">{label}</text>
+          </g>)}
+          <circle data-packet cx="140" cy="142" r="6" fill="var(--coral)" stroke="none" />
+        </>}
+
+        {id === 'postgres' && <>
+          <g data-elephant stroke="none" fill={techIcons.PostgreSQL.ink} transform="translate(98 6) scale(3.5)"><path d={techIcons.PostgreSQL.path} /></g>
+          <path data-relation d="M84 186h28M168 186h28" stroke="var(--coral)" stroke-width="2.2" />
+          {[14, 112, 196].map((x, index) => <g data-table>
+            <rect x={x} y="150" width={index === 0 ? 70 : index === 1 ? 56 : 70} height="74" fill="var(--paper)" />
+            <rect x={x} y="150" width={index === 0 ? 70 : index === 1 ? 56 : 70} height="16" fill="url(#hatch-postgres)" />
+            <path d={`M${x} 166h${index === 1 ? 56 : 70}m-${index === 1 ? 46 : 60} 13h26m-26 14h36m-36 14h20`} />
+          </g>)}
+        </>}
+      </svg>
+      <figcaption><strong>{name}</strong><span>{use}</span></figcaption>
+    </figure>
+  ))}
+</div>

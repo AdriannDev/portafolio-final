@@ -69,6 +69,50 @@ export const tensoCaseStudy: ProjectCaseStudy = {
       { from: 'form', to: 'smtp', label: 'Solicitud por correo' },
     ],
   },
+  codeMap: {
+    title: 'Carpetas del código de Tenso Lonas Perú',
+    groups: [{ id: 'server', label: 'Servidor con PHP' }],
+    nodes: [
+      { id: 'content', label: 'content/', role: 'Contenido escrito', technology: 'servicios · proyectos · blog', kind: 'custom', column: 0, row: 0 },
+      { id: 'lib', label: 'lib/', role: 'Lógica', technology: 'proyectos.ts · schema.ts · site.ts', kind: 'custom', column: 1, row: 0 },
+      { id: 'layouts', label: 'layouts/', role: 'Estructura común', technology: 'Base.astro', kind: 'custom', column: 2, row: 0 },
+      { id: 'ui', label: 'components/ui/', role: 'Piezas básicas', technology: 'Button · Icon · Figure', kind: 'custom', column: 0, row: 1 },
+      { id: 'sections', label: 'components/ sections/', role: 'Interfaz', technology: 'HeroCarousel · ServiceGrid · Faq', kind: 'custom', column: 1, row: 1 },
+      { id: 'pages', label: 'pages/', role: 'Frontend: rutas del sitio', technology: 'servicios/[slug] · contacto', kind: 'custom', column: 2, row: 1 },
+      { id: 'assets', label: 'assets/', role: 'Fotos de las obras', technology: 'Astro Images', kind: 'custom', column: 0, row: 2 },
+      { id: 'form', label: 'Formulario', role: 'Cotización', technology: 'sections/QuoteForm.astro', kind: 'custom', column: 1, row: 2 },
+      { id: 'api', label: 'api/', role: 'Verificar y enviar el correo', technology: 'cotizar.php', kind: 'custom', column: 2, row: 2, group: 'server' },
+    ],
+    edges: [
+      { from: 'content', to: 'lib', label: 'Fichas Markdown' },
+      { from: 'lib', to: 'layouts', label: 'Datos del sitio' },
+      { from: 'lib', to: 'sections', label: 'Consultas' },
+      { from: 'ui', to: 'sections', label: 'Botones, iconos' },
+      { from: 'layouts', to: 'pages', label: 'Envuelve la página' },
+      { from: 'sections', to: 'pages', label: 'Secciones' },
+      { from: 'assets', to: 'sections', label: 'Imágenes' },
+      { from: 'form', to: 'sections', label: 'Es una sección más' },
+      { from: 'form', to: 'api', label: 'POST · respuesta', bidirectional: true },
+    ],
+  },
+  componentTree: {
+    caption: 'Las piezas que arman la portada.',
+    root: { name: 'Portada', file: 'pages/index', shape: 'page', children: [
+      { name: 'Base', file: 'layouts/Base', shape: 'layout', children: [
+        { name: 'Cabecera', file: 'layout/Header', shape: 'header' },
+        { name: 'Pie', file: 'layout/Footer', shape: 'footer' },
+        { name: 'SEO', file: 'seo/SEO', shape: 'search' },
+      ] },
+      { name: 'Carrusel principal', file: 'sections/HeroCarousel', shape: 'carousel' },
+      { name: 'Servicios', file: 'sections/ServiceGrid', shape: 'grid', children: [
+        { name: 'Tarjeta', file: 'sections/ServiceCard', shape: 'card' },
+      ] },
+      { name: 'Franja de cotización', file: 'sections/CtaFormBand', shape: 'form', children: [
+        { name: 'Formulario', file: 'sections/QuoteForm', shape: 'form' },
+        { name: 'Envío', file: 'api/cotizar.php', shape: 'server' },
+      ] },
+    ] },
+  },
   modules: [
     {
       name: 'Layout y secciones', kind: 'custom',

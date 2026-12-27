@@ -1,0 +1,44 @@
+---
+import type { Project } from '../data/portfolio';
+import type { ProjectCaseStudy } from '../types/project-details';
+import Action from './Action.astro';
+import Icon from './Icon.astro';
+import TechList from './TechList.astro';
+import ArchitectureMap from './project-details/ArchitectureMap.astro';
+import ComponentTree from './project-details/ComponentTree.astro';
+import ProcessTimeline from './project-details/ProcessTimeline.astro';
+interface Props { id: string; project: Project; study: ProjectCaseStudy; }
+const { id, project, study } = Astro.props;
+const pages = [
+  { id: 'proceso', label: 'Proceso' },
+  ...(study.codeMap ? [{ id: 'arquitectura', label: 'Arquitectura' }] : []),
+  { id: 'implementacion', label: 'Implementación' },
+  ...(study.componentTree ? [{ id: 'componentes', label: 'Componentes' }] : []),
+];
+---
+<dialog class="edition" id={id} aria-labelledby={`${id}-title`} data-edition>
+  <div class="edition__sheet" data-sheet>
+    <header class="edition__head">
+      <div class="edition__title">
+        <h2 id={`${id}-title`}>{project.title}</h2>
+        <p class="paper__kind">{project.category}</p>
+      </div>
+      <TechList items={study.technologies} label="Tecnologías del proyecto" />
+      <button class="edition__close" type="button" data-close aria-label={`Cerrar los detalles de ${project.title}`}><Icon name="close" size={20} /></button>
+    </header>
+    <div class="edition__tabs" data-tabs aria-label={`Páginas de ${project.title}`} hidden>
+      {pages.map(page => <button type="button" id={`${id}-tab-${page.id}`} data-tab={`${id}-${page.id}`}>{page.label}</button>)}
+    </div>
+    <div class="edition__pages" data-pages>
+      <section class="edition__page" id={`${id}-proceso`} aria-label="Proceso"><p class="edition__caption">{study.objective}</p><ProcessTimeline stages={study.process} visual /></section>
+      {study.codeMap && <section class="edition__page" id={`${id}-arquitectura`} aria-label="Arquitectura"><p class="edition__caption">Cómo se conectan las carpetas del código. Señala una para ver solo sus conexiones.</p><ArchitectureMap architecture={study.codeMap} id={`${id}-codigo`} folders /></section>}
+      <section class="edition__page" id={`${id}-implementacion`} aria-label="Implementación"><p class="edition__caption">Qué ocurre cuando alguien usa el sitio.</p><ArchitectureMap architecture={study.architecture} id={`${id}-flujo`} /></section>
+      {study.componentTree && <section class="edition__page" id={`${id}-componentes`} aria-label="Componentes"><p class="edition__caption">{study.componentTree.caption}</p><ComponentTree tree={study.componentTree.root} /></section>}
+    </div>
+    <footer class="edition__foot">
+      {(project.siteUrl || project.demoUrl) && <Action href={project.siteUrl ?? project.demoUrl} label={project.siteUrl ? 'Visitar página' : 'Ver demo'} variant="solid" icon="arrow" />}
+      {project.detailsUrl && <a href={project.detailsUrl}>Abrir la ficha completa</a>}
+    </footer>
+    <div class="edition__shade" data-shade aria-hidden="true"></div>
+  </div>
+</dialog>

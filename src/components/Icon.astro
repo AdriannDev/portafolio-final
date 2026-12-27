@@ -1,5 +1,5 @@
 ---
-export type IconName = 'mail' | 'linkedin' | 'github' | 'x' | 'whatsapp' | 'arrow' | 'download' | 'copy' | 'up' | 'pause';
+export type IconName = 'mail' | 'linkedin' | 'github' | 'x' | 'whatsapp' | 'arrow' | 'download' | 'copy' | 'up' | 'pause' | 'expand' | 'close';
 interface Props { name: IconName; size?: number; class?: string; }
 const { name, size = 20, class: className } = Astro.props;
 const paths: Record<IconName, string> = {
@@ -14,6 +14,8 @@ const paths: Record<IconName, string> = {
   download: 'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
   copy: 'M9 9h12v12H9V9ZM15 9V3H3v12h6',
   up: 'M12 20V4m-7 7 7-7 7 7',
+  expand: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
+  close: 'M6 6l12 12M18 6 6 18',
   pause: 'M8 5v14M16 5v14',
 };
 const compactBrand = name === 'linkedin' || name === 'github' || name === 'x';

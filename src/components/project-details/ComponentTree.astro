@@ -1,0 +1,30 @@
+---
+import type { ComponentNode, ComponentShape } from '../../types/project-details';
+interface Props { tree: ComponentNode; nested?: boolean; }
+const { tree, nested = false } = Astro.props;
+// Small wireframes: each drawing shows what the piece looks like on the page.
+const shapes: Record<ComponentShape, string> = {
+  page: 'M4 3h40v30H4zM4 10h40M9 15h18v13H9zM32 16h8M32 21h8M32 26h5',
+  layout: 'M4 3h40v30H4zM4 10h40M4 27h40',
+  header: 'M4 11h40v13H4zM8 17.5h8M24 17.5h4M31 17.5h4M38 17.5h3',
+  footer: 'M4 3h40v30H4zM4 22h40M9 27.5h9M23 27.5h6M34 27.5h6',
+  button: 'M7 11h34v14H7zM15 18h18',
+  table: 'M4 5h40v26H4zM4 13.5h40M4 22h40M18 5v26',
+  card: 'M11 3h26v30H11zM11 18h26M15 23h18M15 28h11',
+  grid: 'M4 4h17v12H4zM27 4h17v12H27zM4 21h17v12H4zM27 21h17v12H27z',
+  photo: 'M5 4h38v28H5zM5 26l11-10 8 7 7-6 12 10M33 9.5a2.5 2.5 0 1 0 .1 0',
+  carousel: 'M11 5h26v22H11zM6 10v12M42 10v12M19 32h1M24 32h1M29 32h1',
+  form: 'M9 3h30v30H9zM13 8h22v5H13zM13 17h22v5H13zM23 26h12v4H23z',
+  server: 'M8 4h32v12H8zM8 20h32v12H8zM13 10h4M13 26h4M29 10h6M29 26h6',
+  search: 'M4 8h40v20H4zM9 13.5a4.5 4.5 0 1 0 9 0 4.5 4.5 0 0 0-9 0M17 17l3.5 4M25 15h14M25 21h10',
+  cart: 'M6 5h6l5 18h20l4-13H14M20 30a1.5 1.5 0 1 0 .1 0M34 30a1.5 1.5 0 1 0 .1 0',
+  pin: 'M24 33s10-10 10-18a10 10 0 0 0-20 0c0 8 10 18 10 18ZM24 11.500a3.5 3.5 0 1 0 .1 0',
+  qr: 'M10 4h11v11H10zM27 4h11v11H27zM10 21h11v11H10zM27 21h4v4h-4zM34 28h4v4h-4zM34 21h4M27 32h3',
+  key: 'M14 24a6 6 0 1 0 0-12 6 6 0 0 0 0 12ZM20 18h22v6M34 18v5',
+  data: 'M8 8c0-6 32-6 32 0v20c0 6-32 6-32 0ZM8 8c0 6 32 6 32 0M8 18c0 6 32 6 32 0',
+};
+---
+{nested ? <li class="tree__branch">
+  <div class="tree__node" data-branch><svg viewBox="0 0 48 36" width="48" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d={shapes[tree.shape]} /></svg><span><strong>{tree.name}</strong><code>{tree.file}</code></span></div>
+  {tree.children && <ul>{tree.children.map(child => <Astro.self tree={child} nested />)}</ul>}
+</li> : <ul class="tree" data-scene="tree"><Astro.self tree={tree} nested /></ul>}

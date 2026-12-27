@@ -1,6 +1,32 @@
 # Validación del portafolio
 
-Este registro describe la versión actual y separa las comprobaciones automáticas de las revisiones visuales anteriores. Última revisión: **23 de octubre de 2026**.
+Este registro describe la versión actual y separa las comprobaciones automáticas de las revisiones visuales anteriores. Última revisión: **27 de diciembre de 2026**.
+
+## Moche, Grido y Megatravel Perú · 27 de diciembre
+
+- Añadidos Restaurante Moche (propuesta) y Grido Santa Catalina (prototipo), con capturas de su compilación local, modal y ficha. Sus mapas de carpetas se contrastaron con los `import` de cada repositorio.
+- Moche: compilación correcta y ocho pruebas superadas. Grido: compilación correcta y quince pruebas superadas.
+- Añadido el puesto en Megatravel Perú, sin arquitectura ni enlaces al código por ser un proyecto privado. El verificador lo comprueba.
+- El CV presenta solo perfil, experiencia, formación y habilidades: ya no detalla cada proyecto. Ocupa una página.
+- `npm run validate`: sin errores; build de 13 páginas y el PDF; doce rutas verificadas.
+- Inicio, listado y ficha de Grido a 320, 360, 768, 1000 y 1180 px sin desbordamiento horizontal, incluidas las cuatro páginas de su modal.
+
+## Portada original, CV generado y modal de proyectos · 27 de diciembre
+
+- Recuperada la portada en recuadro, con la fotografía a color y sin pie. El CV se genera en cada build y ocupa una página A4 con texto seleccionable.
+- «Más detalles» abre un modal con proceso, arquitectura, implementación y componentes. Los mapas de carpetas de ANDEC y Tenso se contrastaron con los `import` de sus repositorios; el de EVOX parte de los archivos ya documentados.
+- `npm run validate`: 48 archivos sin errores, advertencias ni sugerencias; build de 11 páginas y el PDF; diez rutas verificadas.
+- Inicio, listado, una ficha y un template a 320, 360, 768, 1000 y 1180 px sin desbordamiento horizontal, incluidas las cuatro páginas del modal.
+- Comprobados apertura con teclado, flechas en las pestañas, Escape, clic fuera, botón de cierre, regreso del foco, movimiento reducido y enlace a la ficha sin JavaScript.
+
+## Rediseño del periódico y perfil full stack · 27 de diciembre
+
+- Nueva portada ordenada por columnas, proyectos que se despliegan como una hoja doblada, herramientas con icono y escenas animadas de Astro, Next.js, NestJS y PostgreSQL.
+- `npm run validate`: 44 archivos sin errores, advertencias ni sugerencias; build de 11 páginas; diez rutas verificadas. El verificador comprueba además el cargo actual y que los tres proyectos se despliegan.
+- Siete rutas a 320, 768, 1000 y 1180 px sin desbordamiento horizontal; inicio revisado también a 360, 390 y 1440 px.
+- Comprobados el despliegue y el plegado, las pestañas con teclado, la pausa global, el movimiento reducido y la lectura sin JavaScript.
+- El JavaScript del sitio pesa 40 kB comprimido, incluido GSAP.
+- Tenso conserva su fase de integración pendiente.
 
 ## Tenso: servicios y SEO; decisiones sin enlaces al mapa
 
@@ -76,7 +102,6 @@ Los cambios de documentación y CI no modifican la composición visual. No se at
 
 - Falta comprobar la interacción en un teléfono físico: tacto, áreas seguras y barra del navegador.
 - La pausa al ocultar la pestaña está implementada; el navegador integrado no ocultó el documento durante la prueba previa y queda por confirmar ese evento en un navegador convencional.
-- La descarga del CV se verificará cuando se incorpore el PDF. El acceso permanece identificado como pendiente.
 - No se ejecutaron envíos de formularios, mensajes de WhatsApp, compras, pagos ni entregas SMTP en los sitios de clientes.
 - No se documentan puntuaciones de Lighthouse ni una certificación de accesibilidad. Cualquier métrica futura debe indicar fecha, URL y condiciones de prueba.
 - La integración de Tenso mantiene su estado pendiente y los metadatos de borrador. La validación del portafolio no confirma la infraestructura productiva de los proyectos externos.
