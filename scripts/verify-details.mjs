@@ -128,7 +128,8 @@ assert.match(backend, /Servidor de la API/u);
 for (const route of ['/plantillas/aplicacion-web/', '/plantillas/backend/']) {
   const html = await getPage(route);
   assert.match(html, /Ejemplo de plantilla/u, `${route}: illustrative content label`);
-  assert(!/href="https?:\/\//u.test(html), `${route}: examples must not invent live destinations`);
+  const withoutCanonical = html.replace(/<link rel="canonical"[^>]*>/u, '');
+  assert(!/href="https?:\/\//u.test(withoutCanonical), `${route}: examples must not invent live destinations`);
 }
 await stat(join(output, 'licenses/bootstrap-icons.txt'));
 console.log('✓ ANDEC, EVOX, Moche and Grido documented; Tenso integration pending; four template variants consistent.');
