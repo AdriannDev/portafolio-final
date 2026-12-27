@@ -12,7 +12,7 @@ flowchart LR
   A --> B[Compilación Astro]
   B --> H[dist: HTML y recursos]
   H --> N[Navegador]
-  J[portfolio.ts] --> N
+  J[portfolio.ts y motion.ts] --> N
 ```
 
 Las tecnologías PHP, WooCommerce, PostgreSQL o Redis que aparecen en las fichas describen otros proyectos o ejemplos. No son dependencias de ejecución del portafolio.
@@ -24,7 +24,9 @@ Las tecnologías PHP, WooCommerce, PostgreSQL o Redis que aparecen en las fichas
 | `src/layouts/Newspaper.astro` | HTML en español, estilos globales, fuentes locales, metadatos y script compartido |
 | `src/pages/index.astro` | Componer presentación, proyectos, experiencia, formación, herramientas y contacto |
 | `src/components/SiteHeader.astro` y `SiteFooter.astro` | Marca, navegación, regreso y control de movimiento |
-| `src/components/ProjectCard.astro` | Tarjeta compartida por portada y listado, acciones y doblez |
+| `src/components/ProjectPaper.astro` | Hoja de proyecto compartida por portada y listado; al desplegarse muestra proceso, arquitectura y componentes |
+| `src/components/TechPanorama.astro`, `Parade.astro` y `AstroShip.astro` | Escenas animadas de las tecnologías |
+| `src/components/TechIcon.astro` y `src/data/tech-icons.ts` | Icono de cada tecnología, insertado como SVG durante el build |
 | `src/components/Action.astro` | Enlaces disponibles, protección de enlaces externos y estados pendientes |
 | `src/components/ContactPanel.astro` | Accesos de contacto, Octocat y botón de CV |
 | `src/data/portfolio.ts` | Perfil, publicación, tarjetas, experiencia, formación y herramientas |
@@ -40,7 +42,7 @@ Las tecnologías PHP, WooCommerce, PostgreSQL o Redis que aparecen en las fichas
 
 `src/pages/plantillas/[template].astro` genera las cuatro vistas de `templateStudies` usando su `slug`. ANDEC y EVOX también sirven como referencias de sus variantes; Tenso reutiliza la variante `static` sin crear una quinta plantilla.
 
-`publishedProjects` filtra las tarjetas que tienen `siteUrl`, `demoUrl` o `detailsUrl`. El marcador personal sigue visible en inicio, pero no aparece en el listado de trabajos disponibles.
+`publishedProjects` filtra las tarjetas que tienen `siteUrl`, `demoUrl` o `detailsUrl`. El marcador personal no se muestra en inicio ni en el listado hasta que tenga un destino.
 
 ## Estructura de una ficha
 
@@ -68,7 +70,13 @@ La leyenda distingue `custom` (desarrollo propio), `platform` (base tecnológica
 - **Movimiento:** gestiona `data-motion-state`, observa ilustraciones con `IntersectionObserver`, responde a `visibilitychange` y `prefers-reduced-motion`, y guarda la pausa en `localStorage` bajo `daily-post:motion-paused`. Si el almacenamiento falla, mantiene la preferencia durante la visita.
 - **Navegación:** mide la cabecera con `ResizeObserver`, conserva visible la franja de navegación, reserva espacio para anclas y actualiza la sección activa. Los eventos de scroll se agrupan mediante `requestAnimationFrame`.
 
-Sin JavaScript, el contenido, enlaces e ilustraciones permanecen disponibles; la cabecera queda en el flujo y las ilustraciones estáticas. Las animaciones se definen en CSS.
+`src/scripts/motion.ts` contiene las animaciones con GSAP y solo lee el estado que gestiona `portfolio.ts`:
+
+- **Escenas:** cada elemento con `data-scene` tiene una línea de tiempo que se crea al entrar en pantalla y se pausa al salir. Los dibujos de proceso y arquitectura se completan antes de pausarse.
+- **Hoja plegada:** anima un `<details>` alrededor de su pliegue. La altura visible sigue la proyección de la hoja.
+- **Páginas interiores:** convierte los apartados en pestañas accesibles con teclado.
+
+Sin JavaScript, el contenido, enlaces e ilustraciones permanecen disponibles: `<details>` se abre de forma nativa y los tres apartados se leen seguidos. La cabecera queda en el flujo y las ilustraciones estáticas.
 
 ## Imágenes, fuentes y metadatos
 

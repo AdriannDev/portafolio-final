@@ -3,6 +3,9 @@ import profilePhoto from '../assets/foto-perfil-sin-fondo.png';
 import andecPreview from '../assets/projects/andec.webp';
 import evoxPreview from '../assets/projects/evox.webp';
 import tensoPreview from '../assets/projects/tenso.webp';
+import andecQuote from '../assets/projects/andec-cotizacion.webp';
+import evoxProduct from '../assets/projects/evox-producto.webp';
+import tensoGallery from '../assets/projects/tenso-galeria.webp';
 import type { ProjectTemplate } from '../types/project-details';
 
 export interface PortfolioImage {
@@ -21,6 +24,8 @@ export interface Project {
   summary: string;
   technologies: string[];
   image?: PortfolioImage;
+  /** Second capture: the printed photo dissolves into it, as decoration. */
+  imageAfter?: ImageMetadata;
   siteUrl?: string;
   demoUrl?: string;
   /** Set only after the corresponding /proyectos/<slug>/ page exists. */
@@ -28,10 +33,16 @@ export interface Project {
 }
 
 export interface ToolGroup {
-  numeral: string;
   title: string;
   items: string[];
-  pendingSlots: number;
+}
+
+export interface ExperienceEntry {
+  title: string;
+  /** Company or client; omit it for independent work. */
+  organization?: string;
+  period: string;
+  entries: string[];
 }
 
 // Replace the undefined values with your real information. No sample URL is live.
@@ -50,12 +61,12 @@ export const profile: {
   portrait?: PortfolioImage;
 } = {
   name: undefined,
-  role: 'Ingeniero de software',
+  role: 'Desarrollador full stack',
   location: 'Lima, Perú',
   introduction:
-    'Desarrollador Backend Junior con sólidas bases en Java, POO y Spring Boot. Experiencia práctica construyendo APIs REST y gestionando bases de datos relacionales (SQL).',
+    'Construyo productos web completos: interfaces con Astro y Next.js, APIs con NestJS y bases de datos modeladas en PostgreSQL.',
   supportingText:
-    'Integro herramientas avanzadas de IA como Claude Code y OpenAI Codex en mi flujo de trabajo para acelerar el desarrollo, optimizar testing y garantizar código limpio y mantenible.',
+    'Trabajo cada capa del proyecto: la arquitectura, el modelado de datos y el diseño y consumo de APIs. Integro Claude Code y OpenAI Codex para acelerar el desarrollo, optimizar el testing y mantener un código limpio.',
   email: 'adrian.march23@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/adriansoftdev/',
   githubUrl: 'https://github.com/AdriannDev',
@@ -68,9 +79,9 @@ export const profile: {
 export const publication = {
   title: 'Adrian Dev',
   edition: 'Edición digital · Portafolio personal',
-  date: '20 octubre del 2026',
-  dateISO: '2026-10-20',
-  volume: 'Vol. 1.0',
+  date: '27 diciembre del 2026',
+  dateISO: '2026-12-27',
+  volume: 'Vol. 2.0',
   projectsUrl: '/proyectos/',
 };
 
@@ -87,6 +98,7 @@ export const projects: Project[] = [
       'Web corporativa para una empresa de coberturas industriales. Presenta sus servicios, catálogo de productos y obras realizadas, con formulario de cotización y contacto por WhatsApp.',
     technologies: ['Astro', 'TypeScript', 'Tailwind CSS', 'MDX'],
     image: { src: andecPreview, alt: 'Portada de ANDEC Coberturas, con sus servicios de coberturas industriales' },
+    imageAfter: andecQuote,
     siteUrl: 'https://andeccoberturas.com/',
   },
   {
@@ -100,6 +112,7 @@ export const projects: Project[] = [
       'Ecommerce de mobiliario de oficina, sillas ergonómicas y equipos de proyección. Incluye catálogo por categorías, carrito y proceso de compra con funcionalidades personalizadas.',
     technologies: ['WordPress', 'WooCommerce', 'Bricks', 'PHP', 'JavaScript', 'CSS'],
     image: { src: evoxPreview, alt: 'Portada del ecommerce EVOX, especializado en mobiliario de oficina' },
+    imageAfter: evoxProduct,
     siteUrl: 'https://evox.com.pe/',
   },
   {
@@ -113,6 +126,7 @@ export const projects: Project[] = [
       'Sitio corporativo para una empresa de toldos, carpas y coberturas de lona a medida. Reúne sus servicios y proyectos realizados, con solicitudes de cotización y contacto directo.',
     technologies: ['Astro', 'TypeScript', 'Tailwind CSS', 'PHP'],
     image: { src: tensoPreview, alt: 'Portada de Tenso Lonas Perú con una cobertura instalada sobre un patio deportivo' },
+    imageAfter: tensoGallery,
     siteUrl: 'https://tensolonasperu.com/',
   },
   {
@@ -129,15 +143,18 @@ export const projects: Project[] = [
 /** Completed projects with a public destination; omit the unfinished personal placeholder. */
 export const publishedProjects = projects.filter(project => project.siteUrl || project.demoUrl || project.detailsUrl);
 
-export const experience = {
-  title: 'Desarrollador independiente',
-  period: '2025 — Actualidad',
-  entries: [
-    'Desarrollé webs corporativas a medida para un cliente del rubro industrial.',
-    'Desarrollé un ecommerce para una tienda que vende mobiliario de oficina y proyección.',
-    'Desarrollo de proyectos personales centrados en la programación backend y frontend.',
-  ],
-};
+/** Most recent first. Add a new position as another entry. */
+export const experience: ExperienceEntry[] = [
+  {
+    title: 'Desarrollador independiente',
+    period: '2025 — Actualidad',
+    entries: [
+      'Desarrollé webs corporativas a medida para un cliente del rubro industrial.',
+      'Desarrollé un ecommerce para una tienda que vende mobiliario de oficina y proyección.',
+      'Desarrollo de proyectos personales centrados en la programación backend y frontend.',
+    ],
+  },
+];
 
 export const education = {
   program: 'Ingeniería de Software',
@@ -146,13 +163,23 @@ export const education = {
   status: 'En curso',
 };
 
-// Technologies and skills supplied by the portfolio author.
-// Empty groups keep their position until you add the definitive list.
+/** The four technologies illustrated in the panorama, in the order a request crosses them. */
+export const mainTechnologies: { id: 'astro' | 'next' | 'nest' | 'postgres'; name: string; use: string }[] = [
+  { id: 'astro', name: 'Astro', use: 'Sitios rápidos que llegan ya generados al navegador.' },
+  { id: 'next', name: 'Next.js', use: 'Aplicaciones web con interfaz y servidor en un mismo proyecto.' },
+  { id: 'nest', name: 'NestJS', use: 'APIs ordenadas en módulos, controladores y servicios.' },
+  { id: 'postgres', name: 'PostgreSQL', use: 'Datos modelados en tablas, con sus relaciones.' },
+];
+
+// Technologies and skills supplied by the portfolio author. Icons live in tech-icons.ts.
 export const toolGroups: ToolGroup[] = [
-  { numeral: 'I.', title: 'Herramientas principales', items: ['Java', 'Spring Boot', 'SQL', 'APIs REST', 'POO', 'Astro', 'Tailwind CSS', 'TypeScript', 'JavaScript', 'WordPress', 'WooCommerce', 'SEO'], pendingSlots: 5 },
-  { numeral: 'II.', title: 'Arquitectura', items: [], pendingSlots: 5 },
-  { numeral: 'III.', title: 'Inteligencia artificial', items: ['Claude Code', 'OpenAI Codex'], pendingSlots: 3 },
-  { numeral: 'IV.', title: 'Cloud & Operaciones', items: [], pendingSlots: 3 },
+  { title: 'Interfaz', items: ['Astro', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS'] },
+  { title: 'Servidor y APIs', items: ['NestJS', 'APIs REST', 'Java', 'Spring Boot', 'PHP'] },
+  { title: 'Datos', items: ['PostgreSQL', 'SQL', 'Modelado de datos'] },
+  { title: 'Arquitectura', items: ['Generación estática', 'Consumo de APIs', 'Plugins y hooks', 'POO'] },
+  { title: 'Tiendas y contenido', items: ['WordPress', 'WooCommerce', 'SEO'] },
+  { title: 'Inteligencia artificial', items: ['Claude Code', 'OpenAI Codex'] },
+  { title: 'Entrega', items: ['Git', 'GitHub Actions'] },
 ];
 
 export const softSkills: string[] = [

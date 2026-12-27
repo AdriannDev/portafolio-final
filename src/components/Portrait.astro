@@ -1,24 +1,24 @@
 ---
 import { Image } from 'astro:assets';
 import type { PortfolioImage } from '../data/portfolio';
+import TechIcon from './TechIcon.astro';
 interface Props { image?: PortfolioImage; }
 const { image } = Astro.props;
+// Contour lines printed behind the portrait. Only this backdrop moves, never the photograph.
+const contours = Array.from({ length: 24 }, (_, index) => {
+  const y = index * 22 - 20;
+  const lift = 18 + (index % 3) * 5;
+  return `M-120 ${y}c60 ${-lift} 100 ${-lift} 160 0s100 ${lift} 160 0 100 ${-lift} 160 0 100 ${lift} 160 0 100 ${-lift} 160 0`;
+});
+const floating = ['Astro', 'Next.js', 'NestJS', 'PostgreSQL', 'TypeScript'];
 ---
 <figure class="portrait">
-  {image ? (
-    <Image src={image.src} alt={image.alt} widths={[240, 400, 600]} sizes="(max-width: 600px) 200px, (max-width: 860px) 210px, 270px" loading="eager" fetchpriority="high" format="webp" />
-  ) : (
-    <div class="portrait-placeholder" aria-label="Espacio reservado para tu fotografía">
-      <span class="portrait-corner portrait-corner--tl"></span><span class="portrait-corner portrait-corner--br"></span>
-      <svg viewBox="0 0 160 190" width="160" height="190" fill="none" aria-hidden="true">
-        <defs><pattern id="portrait-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 0v5" stroke="currentColor" stroke-width=".6" /></pattern></defs>
-        <ellipse cx="80" cy="68" rx="32" ry="40" fill="url(#portrait-hatch)" />
-        <path d="M61 104v15l19 14 19-14v-15M61 119l-28 16-17 42h128l-17-42-28-16M80 133v44" stroke="currentColor" stroke-width="1" />
-        <path d="m61 119-5 24 24-10 24 10-5-24" stroke="currentColor" stroke-width="1" />
-        <ellipse cx="80" cy="68" rx="32" ry="40" stroke="currentColor" stroke-width="1" />
-      </svg>
-      <span class="portrait-placeholder__label">Tu fotografía aquí</span>
-    </div>
-  )}
-  <figcaption><span>Fig. 01</span><span>{image ? 'El autor' : 'Retrato pendiente'}</span></figcaption>
+  <div class="portrait__plate" data-scene="portrait">
+    <svg class="portrait__backdrop" viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+      <g data-drift>{contours.map(path => <path d={path} />)}</g>
+    </svg>
+    <div class="portrait__marks" aria-hidden="true">{floating.map((name, index) => <span class={`portrait__mark portrait__mark--${index + 1}`} data-float><TechIcon name={name} size={34} /></span>)}</div>
+    {image && <Image class="portrait__photo" src={image.src} alt={image.alt} widths={[280, 480, 720]} sizes="(max-width: 700px) 80vw, 380px" loading="eager" fetchpriority="high" format="webp" />}
+  </div>
+  <figcaption>Adrian, desarrollador full stack en Lima.</figcaption>
 </figure>

@@ -1,0 +1,6 @@
+---
+import TechIcon from './TechIcon.astro';
+interface Props { items: string[]; label: string; size?: number; class?: string; }
+const { items, label, size = 18, class: className } = Astro.props;
+---
+<ul class:list={['tech-list', className]} aria-label={label}>{items.map(item => <li><TechIcon name={item} size={size} />{item}</li>)}</ul>

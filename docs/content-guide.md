@@ -9,10 +9,10 @@ Edita `src/data/portfolio.ts`. Los datos personales son contenido público inclu
 | `profile` | Presentación, ubicación, retrato, correo, WhatsApp, redes y CV |
 | `publication` | Nombre editorial, fecha editable, volumen y listado de proyectos |
 | `projects` | Tarjetas de inicio y, mediante `publishedProjects`, listado independiente |
-| `experience` y `education` | Experiencia independiente y formación |
+| `experience` y `education` | Lista de puestos, del más reciente al más antiguo, y formación |
 | `toolGroups` y `softSkills` | Tecnologías y habilidades |
 
-Si `profile.name` no está definido, se usa la marca editorial en los metadatos. La fecha de `publication` es un dato editorial, no se actualiza con el reloj del visitante. Los grupos vacíos muestran su estado por completar; añade únicamente herramientas y experiencia que correspondan al perfil.
+Si `profile.name` no está definido, se usa la marca editorial en los metadatos. La fecha de `publication` es un dato editorial, no se actualiza con el reloj del visitante. El icono de cada herramienta se busca por su nombre en `src/data/tech-icons.ts`; sin icono se muestra solo el texto. Añade únicamente herramientas y experiencia que correspondan al perfil.
 
 Para activar el CV, coloca el PDF en `public/` y establece `profile.cvUrl`, por ejemplo `/cv-adrian.pdf`. Los dos accesos lo utilizarán; mientras falte, muestran «CV pendiente». El botón «Escríbeme» utiliza `whatsappUrl`. Usa direcciones HTTPS completas para redes y WhatsApp.
 
@@ -54,7 +54,8 @@ Añade un elemento tipado como `Project` a `projects`:
 
 - En tarjetas `freelance`, `siteUrl` habilita «Visitar página»; en tarjetas `personal`, `demoUrl` habilita «Ver demo».
 - `detailsUrl` habilita «Más detalles» y debe apuntar a una ficha generada.
-- `date` es opcional. Una web con `siteUrl` y sin fecha muestra «En línea».
+- `imageAfter` es opcional: una segunda captura decorativa con la que alterna la portada.
+- El apartado desplegable aparece cuando existe una ficha real con el mismo identificador.
 - No asignes `#` o URLs ficticias a acciones pendientes.
 
 El listado incluye elementos con al menos uno de esos destinos. Si cambia el número de proyectos o el inventario de rutas, actualiza las expectativas explícitas de `scripts/verify-details.mjs`.

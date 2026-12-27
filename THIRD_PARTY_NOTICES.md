@@ -14,6 +14,7 @@ Las fuentes se distribuyen localmente a través de los paquetes Fontsource y uti
 ## Iconos e ilustraciones de marcas
 
 - Los iconos de LinkedIn, GitHub y X proceden de [Bootstrap Icons](https://github.com/twbs/icons). Se conserva su [licencia MIT](public/licenses/bootstrap-icons.txt).
+- Los iconos de las tecnologías se insertan durante el build desde [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0 1.0), con colores adaptados al papel. Los símbolos genéricos (APIs, SQL, modelado y similares) son dibujos propios.
 - La silueta de WhatsApp se incorporó como vector desde [Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/icons/whatsapp.svg); la referencia de origen se conserva en `Icon.astro`.
 - El símbolo de Claude se basa en el contorno de su [sitio oficial](https://claude.com/).
 - La ilustración animada de Octocat es una adaptación vectorial con capas, basada en el [Octocat original](https://octodex.github.com/original/).
@@ -28,5 +29,7 @@ El retrato corresponde al autor del portafolio. Se utiliza su versión con trans
 Las capturas de ANDEC Coberturas, EVOX y Tenso Lonas Perú documentan los proyectos presentados. Los logotipos, fotografías, productos y demás contenidos visibles mantienen sus derechos correspondientes; no se ofrecen como un paquete reutilizable de imágenes.
 
 ## Dependencias
+
+[GSAP](https://gsap.com) se distribuye en el JavaScript del sitio bajo su [licencia estándar sin costo](https://gsap.com/standard-license).
 
 Astro, TypeScript, Sharp y las demás dependencias conservan sus licencias en sus paquetes. `package-lock.json` registra las versiones resueltas. No se incluyen `node_modules/` ni fuentes privadas de los proyectos de clientes.

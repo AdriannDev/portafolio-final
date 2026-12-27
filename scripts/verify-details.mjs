@@ -56,14 +56,17 @@ for (const route of routes) {
   console.log(`✓ ${route}: navigation, IDs, static visuals and metadata`);
 }
 const homepage = await getPage('/');
-assert(!/project-card__number|FIG\. 0[1-4]/u.test(homepage), 'Homepage project cards have no numbering');
+assert(!/card__number|FIG\. 0[1-4]/u.test(homepage), 'Homepage project cards have no numbering');
 assert.match(homepage, /href="\/proyectos\/andec-coberturas\/"/u, 'ANDEC card links to the implemented case');
 assert.match(homepage, /href="\/proyectos\/evox\/"/u, 'EVOX card links to the implemented case');
 assert.match(homepage, /href="\/proyectos\/tenso-lonas-peru\/"/u, 'Tenso card links to its implemented case');
 assert.match(homepage, /href="\/proyectos\/"[^>]*>.*?Ver todos los proyectos/su, 'Homepage links to the complete project listing');
+assert.match(homepage, /<h1[^>]*>Desarrollador full stack<\/h1>/u, 'Homepage states the current role');
+assert(!/backend junior/iu.test(homepage), 'Homepage has no trace of the previous role');
+assert.equal((homepage.match(/<details class="paper__fold"/gu) ?? []).length, 3, 'Every published project unfolds without JavaScript');
 const listing = await getPage('/proyectos/');
-assert(!listing.includes('project-card__number'), 'Project listing cards have no numbering');
-assert.equal((listing.match(/class="project-card"/gu) ?? []).length, 3, 'Listing includes the three completed projects');
+assert(!listing.includes('card__number'), 'Project listing cards have no numbering');
+assert.equal((listing.match(/class="paper"/gu) ?? []).length, 3, 'Listing includes the three completed projects');
 assert(!listing.includes('Proyecto personal'), 'Unfinished placeholder is not a completed project');
 assert.match(listing, /href="\/proyectos\/tenso-lonas-peru\/"/u, 'Listing links to Tenso details');
 const tenso = await getPage('/proyectos/tenso-lonas-peru/');
@@ -71,7 +74,7 @@ assert.match(tenso, /Markdown/u);
 assert.match(tenso, /Turnstile/u);
 assert.match(tenso, /SMTP/u);
 assert.match(tenso, /api\/cotizar.php/u);
-assert.equal((tenso.match(/class="process-status"/gu) ?? []).length, 1, 'Tenso retains its pending integration phase');
+assert.equal((tenso.match(/>Por documentar</gu) ?? []).length, 1, 'Tenso retains its pending integration phase');
 for (const route of ['/proyectos/andec-coberturas/', '/plantillas/estatica/', '/proyectos/evox/', '/plantillas/ecommerce/']) {
   const html = await getPage(route);
   assert(!html.includes('Por documentar'), `${route}: author-confirmed definition and design have no pending labels`);

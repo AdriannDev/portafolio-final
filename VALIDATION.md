@@ -1,6 +1,15 @@
 # Validación del portafolio
 
-Este registro describe la versión actual y separa las comprobaciones automáticas de las revisiones visuales anteriores. Última revisión: **23 de octubre de 2026**.
+Este registro describe la versión actual y separa las comprobaciones automáticas de las revisiones visuales anteriores. Última revisión: **27 de diciembre de 2026**.
+
+## Rediseño del periódico y perfil full stack · 27 de diciembre
+
+- Nueva portada ordenada por columnas, proyectos que se despliegan como una hoja doblada, herramientas con icono y escenas animadas de Astro, Next.js, NestJS y PostgreSQL.
+- `npm run validate`: 44 archivos sin errores, advertencias ni sugerencias; build de 11 páginas; diez rutas verificadas. El verificador comprueba además el cargo actual y que los tres proyectos se despliegan.
+- Siete rutas a 320, 768, 1000 y 1180 px sin desbordamiento horizontal; inicio revisado también a 360, 390 y 1440 px.
+- Comprobados el despliegue y el plegado, las pestañas con teclado, la pausa global, el movimiento reducido y la lectura sin JavaScript.
+- El JavaScript del sitio pesa 40 kB comprimido, incluido GSAP.
+- Tenso conserva su fase de integración pendiente.
 
 ## Tenso: servicios y SEO; decisiones sin enlaces al mapa
 
