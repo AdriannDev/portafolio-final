@@ -220,10 +220,9 @@ export const mainTechnologies: { id: 'astro' | 'next' | 'nest' | 'postgres'; nam
 // Technologies and skills supplied by the portfolio author. Icons live in tech-icons.ts.
 export const toolGroups: ToolGroup[] = [
   { title: 'Interfaz', items: ['Astro', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS'] },
-  { title: 'Servidor y APIs', items: ['NestJS', 'APIs REST', 'Java', 'Spring Boot', 'PHP'] },
-  { title: 'Datos', items: ['PostgreSQL', 'SQL', 'Modelado de datos'] },
-  { title: 'Arquitecturas', items: ['Generación estática', 'Renderizado en servidor', 'Cliente-servidor', 'Por capas', 'Modular', 'MVC', 'Consumo de APIs', 'Plugins y hooks', 'POO'] },
-  { title: 'Tiendas y contenido', items: ['WordPress', 'WooCommerce', 'SEO'] },
+  { title: 'Servidor y APIs', items: ['NestJS', 'APIs REST', 'Java', 'Spring Boot'] },
+  { title: 'Datos', items: ['PostgreSQL', 'SQL'] },
+  { title: 'Arquitecturas', items: ['Cliente-servidor', 'Por capas', 'MVC', 'POO'] },
   { title: 'Inteligencia artificial', items: ['Claude Code', 'OpenAI Codex', 'Orquestación de agentes', 'Manejo de agentes'] },
   { title: 'CI/CD', items: ['Git', 'GitHub Actions'] },
   { title: 'Idiomas', items: ['Inglés intermedio'] },

@@ -92,6 +92,7 @@ assert.match(homepage, /Megatravel Perú/u, 'Homepage lists the current position
 assert(!/proyecto privado/iu.test(homepage), 'The current position does not mention the private project');
 assert.match(homepage, /2021 — 2026/u, 'The degree is finished');
 for (const item of ['Inglés intermedio', 'Orquestación de agentes', 'Manejo de agentes']) assert(homepage.includes(item), `Homepage lists ${item}`);
+assert(!/Tiendas y contenido|Modelado de datos|Consumo de APIs|Renderizado en servidor/u.test(homepage), 'The tool list stays short');
 assert(!/Pausar animaciones|data-motion-toggle|parade__ship/u.test(homepage), 'No pause control and no ship crossing the lane');
 for (const route of routes) assert(!/github\.com\/[^"]*megatravel/iu.test(await getPage(route)), `${route}: the Megatravel code stays private`);
 const tenso = await getPage('/proyectos/tenso-lonas-peru/');
